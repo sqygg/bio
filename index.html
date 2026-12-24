@@ -85,7 +85,9 @@ h1{margin:0;padding:.06em .16em .2em 0;font:400 clamp(56px,8vw,112px)/1.05 "Regg
 @media(max-width:991px){.hero{align-items:flex-end;padding-bottom:72px}.intro::before{left:-60px;right:-60px}}
 .soc{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;color:#ffeef4;transition:transform .2s,background .2s,box-shadow .2s}
 .soc:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 22px rgba(240,115,156,.6)}
-.cue{position:absolute!important;bottom:20px;left:50%;translate:-50% 0;color:var(--mute);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:bob 2.4s ease-in-out infinite}
+.cue{position:absolute!important;bottom:22px;left:50%;translate:-50% 0;--r:999px;color:#ffe6ef;font-size:13.5px;font-weight:600;display:flex;flex-direction:row;align-items:center;gap:8px;padding:10px 18px;min-height:44px;animation:bob 2.4s ease-in-out infinite;transition:color .2s,box-shadow .25s}
+.cue:hover{color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 24px -4px rgba(240,115,156,.75)}
+.cue i{font-size:11px}
 @keyframes bob{50%{transform:translateY(6px)}}
 
 /* below the hole: plain black, hairlines, no boxes */
@@ -96,7 +98,10 @@ h1{margin:0;padding:.06em .16em .2em 0;font:400 clamp(56px,8vw,112px)/1.05 "Regg
 .tabs button{position:relative;z-index:1;padding:0 18px;min-height:40px;border-radius:999px;font-weight:700;font-size:15px;color:var(--mute);transition:color .2s}
 .tabs button[aria-selected=true]{color:#fff}
 .ul{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:linear-gradient(150deg,rgba(255,255,255,.26),rgba(245,154,181,.22) 55%,rgba(194,65,107,.3));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.15),0 4px 18px -4px rgba(240,115,156,.8);transition:transform .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1)}
-.panel{padding-top:8px;animation:rise .4s cubic-bezier(.2,.8,.2,1)}
+.panel{padding-top:8px}
+#panels{position:relative;transition:height .48s cubic-bezier(.2,.85,.25,1)}
+#panels.moving{overflow:hidden}
+.panel.leaving{position:absolute;top:0;left:0;right:0;pointer-events:none}
 .panel[hidden]{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .lnk{display:flex;align-items:center;gap:16px;padding:16px 4px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
@@ -165,7 +170,7 @@ html,body{height:100%;overflow:hidden}
 @media(min-width:992px){.more{margin:0;padding-left:max(6vw,16px);padding-right:16px;max-width:calc(640px + max(6vw,16px))}}
 body.s2 .more{visibility:visible}
 body.s2 .intro,body.s2 #hero .cue{opacity:0!important;pointer-events:none;transition:none!important}
-button.cue{background:none;border:0;font:inherit;cursor:pointer}
+button.cue{border:0;font:inherit;font-size:13.5px;font-weight:600;cursor:pointer}
 button.cue.back{position:fixed!important;z-index:2}
 body:not(.s2) #back{opacity:0;pointer-events:none}
 #warp{position:fixed;inset:0;z-index:30;background:#000;opacity:0;pointer-events:none}
@@ -201,7 +206,7 @@ body:not(.s2) #back{opacity:0;pointer-events:none}
     <p class="type"><span id="typed"></span><span class="caret"></span></p>
     <div class="meta"><span id="loc"></span><span id="clock"></span></div>
   </div>
-  <button class="cue" type="button"><span>View more</span><i class="fa-solid fa-chevron-down"></i></button>
+  <button class="cue glass" type="button"><span>View more</span><i class="fa-solid fa-chevron-down"></i></button>
 </section>
 
 <main class="more" id="more" inert>
@@ -222,7 +227,7 @@ body:not(.s2) #back{opacity:0;pointer-events:none}
     <canvas id="viz"></canvas>
   </section>
 </main>
-<button class="cue back" id="back" type="button" inert><i class="fa-solid fa-chevron-up"></i><span>Go back</span></button>
+<button class="cue back glass" id="back" type="button" inert><i class="fa-solid fa-chevron-up"></i><span>Go back</span></button>
 <div id="warp" aria-hidden="true"></div><div id="toast"></div>
 
 <script>
@@ -536,9 +541,29 @@ tick(); setInterval(tick, 1000);
   $("#panels").innerHTML = tabs.map(([id, , html], i) => `<div class="panel" role="tabpanel" id="p-${id}" aria-labelledby="t-${id}" ${i ? "hidden" : ""}>${html}</div>`).join("");
   document.querySelectorAll(".ic.pf").forEach(e => e.style.backgroundImage = `url("${PFP}")`);
   const btns = [...bar.querySelectorAll("button")];
-  const select = b => {
-    btns.forEach(x => { const on = x === b; x.setAttribute("aria-selected", on); document.getElementById(x.getAttribute("aria-controls")).hidden = !on; });
+  // switching tabs: the old block slides out and fades, the new one slides in from the side you're heading to,
+  // and the panel's height eases between them so nothing below it jumps
+  const box = $("#panels"), pan = x => document.getElementById(x.getAttribute("aria-controls"));
+  let cur = btns[0];
+  const select = (b, animate = true) => {
+    const prev = cur; cur = b;
+    btns.forEach(x => x.setAttribute("aria-selected", x === b));
     ul.style.width = b.offsetWidth + "px"; ul.style.transform = `translateX(${b.offsetLeft}px)`;
+    const oldP = pan(prev), newP = pan(b);
+    if (prev === b || !animate || reduce) { btns.forEach(x => { const p = pan(x); p.getAnimations().forEach(a => a.cancel()); p.classList.remove("leaving"); p.hidden = x !== b; }); return; }
+    const h0 = box.offsetHeight, dir = btns.indexOf(b) > btns.indexOf(prev) ? 1 : -1;
+    btns.forEach(x => { if (x !== b && x !== prev) { const p = pan(x); p.getAnimations().forEach(a => a.cancel()); p.classList.remove("leaving"); p.hidden = true; } });
+    newP.getAnimations().forEach(a => a.cancel()); newP.classList.remove("leaving");
+    oldP.getAnimations().forEach(a => a.cancel());
+    oldP.classList.add("leaving"); newP.hidden = false;
+    const h1 = newP.offsetHeight;
+    box.classList.add("moving"); box.style.height = h0 + "px"; void box.offsetHeight; box.style.height = h1 + "px";
+    oldP.animate([{opacity: 1, transform: "none", filter: "blur(0)"}, {opacity: 0, transform: `translateX(${-dir * 32}px)`, filter: "blur(6px)"}],
+      {duration: 280, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards"}).finished.then(() => {
+        if (cur !== prev) { oldP.hidden = true; oldP.classList.remove("leaving"); oldP.getAnimations().forEach(a => a.cancel()); } }, () => {});
+    newP.animate([{opacity: 0, transform: `translateX(${dir * 32}px)`, filter: "blur(6px)"}, {opacity: 1, transform: "none", filter: "blur(0)"}],
+      {duration: 480, delay: 80, easing: "cubic-bezier(.2,.85,.25,1)", fill: "backwards"});
+    clearTimeout(box._t); box._t = setTimeout(() => { box.style.height = ""; box.classList.remove("moving"); }, 560);
   };
   btns.forEach(b => b.addEventListener("click", () => select(b)));
   $("#panels").addEventListener("click", e => {
@@ -548,7 +573,7 @@ tick(); setInterval(tick, 1000);
   });
   bar.addEventListener("keydown", e => { const i = btns.indexOf(document.activeElement); if (i < 0) return;
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const n = btns[(i + (e.key === "ArrowRight" ? 1 : btns.length - 1)) % btns.length]; n.focus(); select(n); } });
-  const fit = () => select(btns.find(b => b.getAttribute("aria-selected") === "true"));
+  const fit = () => { ul.style.width = cur.offsetWidth + "px"; ul.style.transform = `translateX(${cur.offsetLeft}px)`; };
   new ResizeObserver(fit).observe(bar); fit();
 }
 
