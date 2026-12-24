@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>spy · bio</title>
-<meta name="claude:search" content="A dark link-in-bio profile page built around a ray-traced purple black hole, with the profile picture sitting in the black hole's shadow. Below it are the name, a typing bio, social buttons, then tabs for links, about, projects and stack, a Discord status row and a music player with a visualizer. Similar to guns.lol or Linktree profile pages, in deep purple and black.">
+<meta name="claude:search" content="A dark link-in-bio profile page over an animated ASCII art scene: a cherry blossom tree, Mt Fuji at sunset, a pagoda and a lake, drawn in text characters with falling petals. Below it are the name, a typing bio, social buttons, then tabs for links, about, projects and stack, a Discord status row and a music player with a visualizer. Similar to guns.lol or Linktree profile pages, in deep purple and black.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Reggae+One&family=JetBrains+Mono:wght@500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 /* VOICE: quiet, heavy, a little ominous: a profile that sits inside a black hole
@@ -29,14 +29,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
    in Chromium the bigger panes (.lens) also bend what's behind them through an SVG displacement filter */
 .glass{position:relative;isolation:isolate;border-radius:var(--r,24px);
   background:linear-gradient(150deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 38%,rgba(167,139,250,.06) 70%,rgba(255,255,255,.08));
-  -webkit-backdrop-filter:blur(16px) saturate(1.8) brightness(1.08);backdrop-filter:blur(16px) saturate(1.8) brightness(1.08);
+  -webkit-backdrop-filter:blur(.8px) saturate(1.8) brightness(1.08);backdrop-filter:blur(.8px) saturate(1.8) brightness(1.08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 1px rgba(255,255,255,.12),inset 1px 0 0 rgba(255,255,255,.12),inset 0 0 26px rgba(201,182,255,.09),0 24px 60px -24px rgba(0,0,0,.85),0 10px 34px -14px rgba(76,29,149,.6)}
 .glass::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
   background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.08) 30%,rgba(201,182,255,.04) 62%,rgba(201,182,255,.5));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 .glass::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
   background:radial-gradient(120% 60% at 18% 0%,rgba(255,255,255,.2),transparent 46%),radial-gradient(80% 55% at 92% 112%,rgba(167,139,250,.16),transparent 60%)}
-html.refract .glass.lens{-webkit-backdrop-filter:url(#lgf) blur(9px) saturate(1.8) brightness(1.08);backdrop-filter:url(#lgf) blur(9px) saturate(1.8) brightness(1.08)}
+html.refract .glass.lens{-webkit-backdrop-filter:url(#lgf) blur(.45px) saturate(1.8) brightness(1.08);backdrop-filter:url(#lgf) blur(.45px) saturate(1.8) brightness(1.08)}
 /* WebGL glass: the canvas draws the glass itself (refraction, frost, rim reflections), so the boxes go clear */
 html.wgl .glass{background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 24px 60px -24px rgba(0,0,0,.8),0 10px 34px -16px rgba(76,29,149,.45)}
 html.wgl .glass::before,html.wgl .glass::after{display:none}
@@ -65,7 +65,7 @@ html.wgl .pane,html.wgl .splash{box-shadow:0 16.5px 36px rgba(0,0,0,.08),0 26.4p
 .pic{width:100%;height:100%;border-radius:50%;background:#07010f center/cover;display:grid;place-items:center;font:800 26px Syne,sans-serif;color:var(--hot)}
 .dot{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;border:3px solid #000;background:#6b6580}
 .dot.online{background:#23a55a;box-shadow:0 0 10px #23a55a}.dot.idle{background:#f0b232}.dot.dnd{background:#f23f43}
-h1{margin:0;padding:.06em .04em .2em 0;font:800 clamp(56px,8vw,112px)/1 Syne,sans-serif;letter-spacing:-.02em;background:linear-gradient(100deg,#ffffff,#e4d9ff 25%,#b79cff 50%,#e4d9ff 75%,#ffffff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 7s linear infinite;filter:drop-shadow(0 0 28px rgba(139,92,246,.55)) drop-shadow(0 2px 14px #000)}
+h1{margin:0;padding:.06em .16em .2em 0;font:400 clamp(56px,8vw,112px)/1.05 "Reggae One",sans-serif;letter-spacing:0;background:linear-gradient(100deg,#ffffff,#e4d9ff 25%,#b79cff 50%,#e4d9ff 75%,#ffffff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:pan 7s linear infinite;filter:drop-shadow(0 0 28px rgba(139,92,246,.55)) drop-shadow(0 2px 14px #000)}
 @keyframes pan{to{background-position:200% 0}}
 .handle{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);font-size:15px}
 .badges{display:inline-flex;gap:6px}
@@ -636,322 +636,6 @@ tick(); setInterval(tick, 1000);
   requestAnimationFrame(draw);
 }
 
-const FS = "precision highp float;\nuniform vec2 uRes;uniform vec2 uC;uniform float uR;uniform float uT;uniform float uDpr;uniform vec2 uMoon;uniform float uMoonR;\nfloat h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}\nfloat n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n  return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}\nfloat fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*n(p);p=p*2.07+vec2(1.7,9.2);a*=.5;}return v;}\n// disk brightness at radius r (horizon radius = 1) and angle phi; inner parts turn faster\nfloat disk(float r,float phi){\n  float a=phi-uT*1.6/pow(r,1.5);\n  vec2 cs=vec2(cos(a),sin(a));\n  float fine=n(vec2(r*9.,0.)+cs*.9);\n  float mid=fbm(vec2(r*1.6,3.)+cs*1.7);\n  float tex=.25+.75*(.45*fine+.55*mid)*(.5+.9*mid);\n  float prof=smoothstep(1.7,2.6,r)*pow(4./r,1.15)*smoothstep(26.,9.,r);\n  return prof*tex;}\n// Astro colours: rose -> orange -> amber -> white-hot\nvec3 pal(float x){\n  vec3 c=mix(vec3(.878,.439,.561),vec3(.941,.541,.290),smoothstep(.05,.45,x));\n  c=mix(c,vec3(.910,.749,.518),smoothstep(.45,.85,x));\n  return mix(c,vec3(1.,.965,.91),smoothstep(.85,1.35,x));}\nvoid main(){\n  vec2 fc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);\n  vec2 p=fc-uC;\n  // camera far away, almost edge-on (3 degrees above the disk), looking at the hole\n  float D=140.,inc=radians(3.);\n  vec3 cam=vec3(0.,sin(inc),-cos(inc))*D;\n  vec3 fw=normalize(-cam),rt=normalize(cross(vec3(0.,1.,0.),fw)),up=cross(fw,rt);\n  float k=(2.598/D)/uR;                       // the shadow comes out uR pixels in radius\n  vec3 dir=normalize(fw+(p.x*rt-p.y*up)*k);\n  // trace the ray as gravity bends it (Schwarzschild photon paths), collecting disk light;\n  // the disk is three thin sheets stacked close together, so it has some thickness but stays crisp\n  vec3 pos=cam,vel=dir;\n  float h2=dot(cross(pos,vel),cross(pos,vel));\n  float lum=0.,cov=0.,hole=0.,rmin=1e9;\n  for(int i=0;i<200;i++){\n    float r=length(pos);rmin=min(rmin,r);\n    if(r<1.){hole=1.;break;}\n    if(r>D*1.2&&dot(pos,vel)>0.)break;\n    float dt=clamp(.09*r,.03,8.);\n    vec3 acc=-1.5*h2*pos/pow(r,5.);\n    vec3 np=pos+vel*dt;\n    vel+=acc*dt;\n    for(int s=0;s<3;s++){\n      float fs=float(s)-1.;\n      float py=pos.y-fs*.03*length(pos.xz),ny=np.y-fs*.03*length(np.xz);\n      if(py*ny<0.){\n        vec3 hit=mix(pos,np,py/(py-ny));\n        float hr=length(hit.xz);\n        if(hr>1.5&&hr<26.){\n          float I=disk(hr*(1.+fs*.013),atan(hit.z,hit.x)+fs*.7)*(s==1?1.:.55);\n          vec3 orb=normalize(vec3(-hit.z,0.,hit.x));\n          I*=1.+.15*dot(orb,-normalize(vel));\n          I*=vel.y<0.?1.:.1;                  // the disk's underside (seen by light curling under the hole) is dim\n          I*=smoothstep(1.6,2.1,rmin);        // drop light that looped right round the hole (thin hooks at its edge)\n          lum+=I*(1.-cov);cov+=clamp(I*1.3,0.,1.)*(1.-cov);}}}\n    if(cov>.985)break;\n    pos=np;}\n  float x=lum*2.3;\n  vec3 col=pal(x)*(1.-exp(-x*1.8));\n  // the shadow: rays that fall in, plus a soft dark collar just outside it where light skims past\n  // the hole and would only see empty space\n  float L=length(p)/uR;\n  float dark=max(hole,smoothstep(1.32,1.02,L));\n  float al=max(max(col.r,max(col.g,col.b)),dark*(1.-cov));\n  // faint stars where nothing else is\n  float cell=7.*uDpr;vec2 sc=floor(fc/cell);float sh=h(sc);\n  if(sh>.995&&x<.03&&hole<.5){vec2 f=fract(fc/cell)-.5;float tw=.55+.45*sin(uT*1.7+sh*91.);\n    float s=smoothstep(.22,0.,length(f))*tw*.5;col+=vec3(1.,.9,.85)*s;al=max(al,s);}\n  // a small moon, lit from the hole's side\n  vec2 m=(fc-uMoon)/uMoonR;float md=length(m);\n  if(md<1.){vec3 nr=vec3(m.x,m.y,sqrt(1.-md*md));\n    vec3 L=normalize(vec3(normalize(uC-uMoon),.35));\n    float lit=max(dot(nr,L),0.);\n    float tex=.8+.2*fbm(m*3.+7.);\n    vec3 mc=vec3(.42,.34,.36)*(.06+.94*lit)*tex;\n    float edge=smoothstep(1.,.96,md);\n    col=mix(col,mc,edge);al=max(al,edge);}\n  gl_FragColor=vec4(col,al);\n}";
-/* ---- black hole: the Astro store's ray-traced shader, recoloured purple. It is drawn off-screen, then a second
-        pass draws every glass piece on the page on top of it: real refraction, frost, colour split and rim reflections ---- */
-const BH = {cx: -9999, cy: -9999, R: 60, on: false, suck: 0, suckTo: 0, zoom: 1, aim: 0, lens: 0, glow: 0, camZ: 1, camAim: 0};
-const GLASS_FS = `precision highp float;
-uniform sampler2D uTex;uniform vec2 uRes;uniform float uDpr;uniform vec4 uRect[12];uniform vec4 uRad[12];uniform int uN;
-uniform vec2 uHole;uniform float uHoleR;uniform float uSuck;uniform vec2 uPtr;uniform float uZoom;uniform float uAim;
-// The glass of Liquid Glass UI (github.com/bilalgursen/liquid-glass), ported to WebGL 1.
-// Copyright (c) 2026 Bilal Abdullah Gürşen. MIT License: free to use, copy and modify with this notice kept.
-//
-// cards are its GlassCard (a radial bend at the rim, 3 px frost, 1.5x saturation, a dark tint and a white line
-// just inside the rim); buttons, badges and the tab pill are its lens (bevel height field, edge refraction,
-// magnified middle, colour split, top reflection, inner shading, rim light that leans to a nearby pointer,
-// caustic, pointer light and a soft drop shadow).
-vec2 swirl(vec2 p){
-  vec2 v=(p-mix(uHole,uRes*.5,uAim))/uZoom;
-  if(uSuck>.001){
-    float f=exp(-length(v)/(uHoleR*2.2));
-    float a=uSuck*(f*5.+.4);float c=cos(a),s=sin(a);
-    v=mat2(c,s,-s,c)*v;v*=1.+min(uSuck,1.6)*.5*f;}
-  return uHole+v;}
-vec4 S(vec2 p){return texture2D(uTex,clamp(swirl(p)/uRes,0.,1.));}
-const vec3 SURF=vec3(.027,.008,.06);             // the page colour where nothing is drawn behind the glass
-float box(vec2 q,vec2 b,float r){vec2 d=abs(q)-b+r;return length(max(d,0.))+min(max(d.x,d.y),0.)-r;}
-// the lens's bevel height: 0 at the rim, 1 across the flat middle (centre flatness 1.4)
-float hf(float d,float bev){return sqrt(1.-pow(1.-pow(clamp(-d/bev,0.,1.),.7142857),2.));}
-void main(){
-  vec2 fc=gl_FragCoord.xy;
-  vec4 col=S(fc);
-  for(int i=0;i<12;i++){
-    if(i>=uN)break;
-    vec4 R=uRect[i];vec4 M=uRad[i];                 // M: radius, opacity, kind (0 card, 1 clear lens, 2 tinted lens), hover
-    vec2 q=fc-R.xy;float rr=M.x;
-    float d=box(q,R.zw,rr);
-    float hm=min(R.z,R.w);
-    vec2 lc=vec2(q.x,-q.y);                         // y down, as the original shader has it
-    if(M.z<.5){
-      // ---- GlassCard ----
-      if(d>1.)continue;
-      float ins=max(-d,0.);
-      float k=pow(clamp(1.-ins/(.7*hm),0.,1.),12.)*smoothstep(1.5,-.5,d);
-      vec2 off=-(q/max(length(q),1e-4))*k*.065*uRes;   // the rim pulls the backdrop toward the centre
-      vec3 acc=vec3(0.);float aa=0.;
-      for(int t=0;t<12;t++){float ft=float(t),an=ft*2.39996,rk=6.*uDpr*sqrt((ft+.5)/12.);vec4 s=S(fc+off+vec2(cos(an),sin(an))*rk);acc+=s.rgb;aa+=s.a;}
-      acc/=12.;aa/=12.;
-      vec3 c=acc+(1.-aa)*SURF;
-      float l=dot(c,vec3(.2126,.7152,.0722));c=max(mix(vec3(l),c,1.5),0.);
-      c=mix(c,vec3(40./255.),.62);                   // dark glass: 62% of rgb(40 40 40)
-      float lw=max(.95*uDpr,.7);
-      c=mix(c,vec3(1.),.45*(1.-smoothstep(0.,lw*.75,abs(d+lw*.5+.6))));   // white line just inside the rim
-      c=mix(c,vec3(0.),.17*(1.-smoothstep(0.,.6,abs(d))));                  // faint outline on the very edge
-      col=mix(col,vec4(c,1.),clamp(.5-d,0.,1.)*M.y);
-    }else{
-      // ---- the lens ----
-      float shOp=.12,shSoft=17.*uDpr,shOff=9.*uDpr;
-      if(d>shSoft*1.5+shOff*1.6)continue;
-      // drop shadow, kept close to the glass
-      float dn1=box(q+vec2(0.,shOff),R.zw,rr),dn2=box(q+vec2(0.,shOff*1.6),R.zw,rr);
-      float keep=pow(clamp(1.-clamp(((1.-smoothstep(-6.,shSoft,dn1))*shOp+(1.-smoothstep(-10.,shSoft*1.5,dn2))*shOp)*(smoothstep(-.1,.9,lc.y/R.w)*.92+.08)*smoothstep(-4.,14.,d),0.,.85),0.,1.),.4545);
-      keep=mix(1.,keep,M.y);
-      col=vec4(col.rgb*keep,col.a+(1.-col.a)*(1.-keep));
-      if(d>1.)continue;
-      float bev=min(.6*hm,36.*uDpr);
-      float st=1.25*uDpr;
-      float h0=hf(d,bev);
-      float dx=box(q+vec2(st,0.),R.zw,rr),dy=box(q+vec2(0.,st),R.zw,rr);
-      vec3 nrm=normalize(vec3(-vec2(hf(dx,bev)-h0,hf(dy,bev)-h0)/1.25*42.,1.));
-      float depth=clamp(1.-h0,0.,1.);
-      float edge=smoothstep(bev*.35,0.,-d);
-      vec2 sd=normalize(vec2(dx-d,dy-d)+1e-6);      // outward, y up
-      vec2 sl=vec2(sd.x,-sd.y);                     // outward, y down
-      vec2 refr=-sd*(bev*.9)*pow(edge,1.6);
-      vec2 at=R.xy+q/(.12*h0+1.)+refr;              // the middle magnifies a little, the rim bends inward
-      float br=exp2(mix(.35,2.2,pow(edge,1.3)))*.6*uDpr;
-      vec3 acc=vec3(0.);float aa=0.;
-      for(int t=0;t<8;t++){float ft=float(t),an=ft*2.39996,rk=br*sqrt((ft+.5)/8.);vec4 s=S(at+vec2(cos(an),sin(an))*rk);acc+=s.rgb;aa+=s.a;}
-      acc/=8.;aa/=8.;
-      vec3 c=acc+(1.-aa)*SURF;
-      float dsp=.6*.35;                              // colour split
-      vec4 sr=S(at+refr*dsp),sb=S(at-refr*dsp);
-      c.r=mix(c.r,sr.r+(1.-sr.a)*SURF.r,edge);c.b=mix(c.b,sb.b+(1.-sb.a)*SURF.b,edge);
-      if(M.z>1.5)c=mix(c,vec3(.42,.24,.82),.38);     // tinted glass (the purple buttons)
-      float nx=lc.x/R.z,ly=lc.y/R.w;
-      c*=pow(clamp(vec3(1.)-vec3(1.,1.,.72)*(smoothstep(.75,-.05,ly)*(nx*-.12+1.)*.3*.6+.02),0.,1.),vec3(.4545));   // top reflection
-      float up=clamp(-sl.y,0.,1.),lf=clamp(-sl.x,0.,1.),rt=clamp(sl.x,0.,1.),dw=clamp(sl.y,0.,1.);
-      c*=pow(clamp(1.-smoothstep(bev*-.19,bev*-.024,d)*(up+lf*.6+rt*.3+dw*.15)*.1*2.2,0.,1.),.4545);              // inner shading
-      c*=pow(clamp(1.-smoothstep(bev*-.73,bev*-.13,d)*lf*.1*2.,0.,1.),.4545);
-      c*=pow(clamp(1.-exp(-pow((d+bev*.45)/(bev*.26),2.))*(rt*.9+up*.5+lf*.4+dw*.3)*.1*1.5,0.,1.),.4545);
-      // rim light + fresnel; it leans toward the pointer only while the pointer is on or near this piece
-      vec2 toP=uPtr-R.xy;
-      float near=uPtr.x>-9000.?1.-smoothstep(0.,110.*uDpr,box(toP,R.zw,rr)):0.;
-      vec2 Ld=normalize(vec2(toP.x,-toP.y)+1e-3);
-      float lcos=dot(sl,Ld),facing=clamp(lcos,0.,1.),away=clamp(-lcos,0.,1.),lean=near*.4;
-      vec3 rimCol=mix(vec3(1.),mix(vec3(.82,.9,1.08),vec3(1.2,.95,.78),smoothstep(.1,-.5,nx)),dw*.6);
-      rimCol=mix(rimCol,vec3(.12,.6,1.2),mix(lf,away,lean)*.85);
-      float rimW=max(1.1*uDpr,1.);
-      c+=rimCol*(smoothstep(rimW*1.6,0.,abs(d+rimW*1.8))*mix(pow(rt,2.)*exp(-pow(lc.y/(30.*uDpr),2.))*.9+pow(dw,2.)*.2+pow(lf,2.)*.55,pow(facing,2.)*.9+pow(away,2.)*.55,lean)*.55+pow(clamp(1.-nrm.z,0.,1.),6.)*mix(rt,facing,lean)*.02);
-      c+=vec3(1.,.92,.86)*smoothstep(.72,.98,depth)*dw*.08;                                                  // caustic
-      c=mix(c,vec3(1.),M.w*.14*max(1.-length(q-toP)/(hm*2.5),0.));                                           // pointer light while hovered
-      col=mix(col,vec4(clamp(c,0.,1.),1.),clamp(.5-d,0.,1.)*M.y);
-    }
-  }
-  gl_FragColor=col;
-}`;
-{
-  const VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
-  // purple palette: deep purple -> violet -> lilac -> white-violet; stars and moon go cool
-  const purple = src => src.replace('vec3(.878,.439,.561)', 'vec3(.26,.07,.52)').replace('vec3(.941,.541,.290)', 'vec3(.50,.25,.92)')
-    .replace('vec3(.910,.749,.518)', 'vec3(.76,.64,1.)').replace('vec3(1.,.965,.91)', 'vec3(.96,.94,1.)')
-    .replace('vec3(1.,.9,.85)', 'vec3(.88,.84,1.)').replace('vec3(.42,.34,.36)', 'vec3(.30,.26,.40)');
-  const root = document.documentElement, hero = $("#hero"), av = $("#av"), name = $("#name"), cv = $("#bg");
-  // fallback glass: frosted CSS, bent by an SVG filter in Chromium
-  const frostOnly = () => { root.classList.remove("wgl"); if (/Chrome\//.test(navigator.userAgent) && CSS.supports("backdrop-filter", "url(#lgf)")) root.classList.add("refract"); };
-  const gl = cv.getContext("webgl", {premultipliedAlpha: true, alpha: true, antialias: false});
-  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; };
-  const prog = fsrc => {
-    const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fsrc); if (!v || !f) return null;
-    const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
-    return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null;
-  };
-  const pr = gl && prog(purple(FS));
-  if (!pr) { cv.remove(); av.style.boxShadow = "0 0 0 2px #c9b6ff,0 0 40px 10px rgba(139,92,246,.6)"; frostOnly(); }
-  else {
-    BH.on = true;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-    const U = {}; ["uRes", "uC", "uR", "uT", "uDpr", "uMoon", "uMoonR"].forEach(k => U[k] = gl.getUniformLocation(pr, k));
-    const gp = prog(GLASS_FS);
-    let G = null, tex = null, fbo = null;
-    if (gp) {
-      G = {}; ["uTex", "uRes", "uDpr", "uRect", "uRad", "uN", "uHole", "uHoleR", "uSuck", "uPtr", "uZoom", "uAim", "uLens", "uGlow"].forEach(k => G[k] = gl.getUniformLocation(gp, k));
-      tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex);
-      [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]].forEach(([a, b]) => gl.texParameteri(gl.TEXTURE_2D, a, b));
-      fbo = gl.createFramebuffer();
-      root.classList.add("wgl");
-    } else frostOnly();
-    let QUALITY = .8, dpr = 1, W = 1, H = 1, needBH = true, base = {cx: 0, cy: 0, R: 1};
-    // placement copied from the store hero: three quarters across and level with the name on desktop,
-    // top centre on phones; the small moon up and to the left
-    const size = () => {
-      const r = {width: innerWidth, height: innerHeight, top: -scrollY};   // the canvas is fixed to the screen
-      dpr = Math.min(devicePixelRatio || 1, 1) * QUALITY;
-      cv.width = W = Math.max(1, Math.round(r.width * dpr)); cv.height = H = Math.max(1, Math.round(r.height * dpr));
-      gl.viewport(0, 0, W, H);
-      let R, cx, cy;
-      if (r.width < 992) { R = Math.min(W * .13, 68 * dpr); cx = W * .5; cy = 170 * dpr; }
-      else {
-        const w = name.getBoundingClientRect();
-        R = Math.min(innerHeight * .12, r.width * .075) * dpr;
-        cx = W * .757; cy = (w.top + w.height / 2 - r.top) * dpr;
-        if (!(cy > R * 2 && cy < H - R)) cy = H * .47;
-      }
-      gl.useProgram(pr);
-      gl.uniform2f(U.uRes, W, H); gl.uniform2f(U.uC, cx, cy); gl.uniform1f(U.uR, R); gl.uniform1f(U.uDpr, dpr);
-      if (r.width < 992) { gl.uniform2f(U.uMoon, W * .14, 50 * dpr); gl.uniform1f(U.uMoonR, R * .28); }
-      else { gl.uniform2f(U.uMoon, W * .147, H * .19); gl.uniform1f(U.uMoonR, R * .3); }
-      if (G) {
-        gl.bindTexture(gl.TEXTURE_2D, tex);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
-        gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tex, 0);
-        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) { G = null; frostOnly(); }
-        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-      }
-      base = {cx, cy, R}; BH.cx = cx / dpr; BH.cy = cy / dpr; BH.R = R / dpr; needBH = true;
-    };
-    let tNow = 6;
-    const bhPass = () => {
-      gl.useProgram(pr);
-      if (G) gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
-      // the camera: during the trip the hole is drawn bigger and turned to the middle of the screen
-      const a = BH.camAim, z = BH.camZ;
-      gl.uniform2f(U.uC, base.cx + (W / 2 - base.cx) * a, base.cy + (H / 2 - base.cy) * a); gl.uniform1f(U.uR, base.R * z);
-      gl.uniform1f(U.uT, tNow); gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (G) gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    };
-
-    // the glass pieces: read from the page every frame so the glass follows scrolling and animations exactly
-    let els = [];
-    const collect = () => { els = [...document.querySelectorAll(".glass, .ul")].sort((a, b) => (a.closest("#enter") ? 1 : 0) - (b.closest("#enter") ? 1 : 0)); };
-    collect(); new MutationObserver(collect).observe(document.body, {childList: true, subtree: true});
-    const seen = el => { let a = 1; for (let n = el; n && n !== document.body; n = n.parentElement) { const o = +getComputedStyle(n).opacity; if (o < 1) { a *= o; if (a < .01) return 0; } } return a; };
-    const rects = new Float32Array(48), rads = new Float32Array(48);
-    let px = -1e5, py = -1e5;
-    addEventListener("pointermove", e => { px = e.clientX; py = e.clientY; }, {passive: true});
-    // the kit's swell: a lens grows under the pointer and more while pressed, on a wobbly spring
-    const swell = new Map(), SW = ".act,.badge";
-    const sw = el => { if (!swell.has(el)) swell.set(el, {s: 1, v: 0, t: 1, over: false}); return swell.get(el); };
-    const rest = () => swell.forEach(o => { o.t = o.over ? 1.07 : 1; });
-    addEventListener("pointerover", e => { const el = e.target.closest?.(SW); if (el) { const o = sw(el); o.over = true; if (o.t < 1.1) o.t = 1.07; } });
-    addEventListener("pointerout", e => { const el = e.target.closest?.(SW); if (el && !el.contains(e.relatedTarget)) { const o = sw(el); o.over = false; o.t = 1; } });
-    addEventListener("pointerdown", e => { const el = e.target.closest?.(SW); if (el) sw(el).t = 1.13; });
-    addEventListener("pointerup", rest); addEventListener("pointercancel", rest);
-    const stepSwell = dt => swell.forEach((o, el) => {
-      if (reduce) { o.s = o.t; o.v = 0; }
-      else { o.v += ((o.t - o.s) * 380 - o.v * 15) * dt; o.s += o.v * dt; }
-      if (Math.abs(o.v) < .002 && Math.abs(o.t - o.s) < .0005) { o.s = o.t; o.v = 0; }
-      el.style.scale = o.s === 1 ? "" : o.s.toFixed(4);
-      el._hov = Math.min(1, Math.max(0, (o.s - 1) / .07));
-    });
-    const glassPass = () => {
-      const vw = innerWidth, vh = innerHeight; let n = 0;
-      for (const el of els) {
-        if (n >= 12) break;
-        const r = el.getBoundingClientRect();
-        if (r.width < 2 || r.bottom < 0 || r.top > vh || r.right < 0 || r.left > vw) continue;
-        const cs = getComputedStyle(el); if (cs.visibility === "hidden") continue;
-        const a = seen(el); if (a < .01) continue;
-        let rad = cs.borderTopLeftRadius; rad = rad.endsWith("%") ? parseFloat(rad) / 100 * r.width : parseFloat(rad) || 0;
-        rad = Math.min(rad, r.width / 2, r.height / 2);
-        rects.set([(r.left + r.width / 2) * dpr, (vh - r.top - r.height / 2) * dpr, r.width / 2 * dpr, r.height / 2 * dpr], n * 4);
-        const kind = el.classList.contains("pane") || el.classList.contains("splash") ? 0 : el.classList.contains("pri") ? 2 : 1;
-        rads.set([rad * dpr, a, kind, el._hov || 0], n * 4); n++;
-      }
-      gl.useProgram(gp);
-      gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.uniform1i(G.uTex, 0);
-      gl.uniform2f(G.uRes, W, H); gl.uniform1f(G.uDpr, dpr); gl.uniform1i(G.uN, n);
-      gl.uniform4fv(G.uRect, rects); gl.uniform4fv(G.uRad, rads);
-      const hx = BH.cx + (vw / 2 - BH.cx) * BH.camAim, hy = BH.cy + (vh / 2 - BH.cy) * BH.camAim;
-      gl.uniform2f(G.uHole, hx * dpr, H - hy * dpr); gl.uniform1f(G.uHoleR, BH.R * BH.camZ * dpr); gl.uniform1f(G.uSuck, BH.suck); gl.uniform1f(G.uZoom, BH.zoom); gl.uniform1f(G.uAim, BH.aim); gl.uniform1f(G.uLens, BH.lens); gl.uniform1f(G.uGlow, BH.glow);
-      gl.uniform2f(G.uPtr, px < -9e4 ? -1e4 : px * dpr, px < -9e4 ? -1e4 : (vh - py) * dpr);
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-    };
-
-    let raf = 0, t0 = performance.now(), last = 0, gaps = [], lastF = 0;
-    const frame = now => {
-      raf = 0;
-      BH.suck += (BH.suckTo - BH.suck) * (BH.suckTo > BH.suck ? .06 : .045);
-      if (Math.abs(BH.suck - BH.suckTo) < .002) BH.suck = BH.suckTo;
-      if (!reduce && now - last > 31) {                              // the hole itself: ~30fps is plenty for a slow swirl
-        if (last && now - last < 1000) {
-          gaps.push(now - last);
-          if (gaps.length >= 30) { const avg = gaps.reduce((x, y) => x + y, 0) / gaps.length; gaps = []; if (avg > 50 && QUALITY > .56) { QUALITY = .55; size(); } }
-        }
-        last = now; tNow = (now - t0) / 1000 + 6; needBH = true;
-      }
-      if (BH.camZ !== 1 || BH.camAim) needBH = true;               // every frame while the camera moves
-      if (needBH) { needBH = false; bhPass(); }
-      const dt = lastF ? Math.min(.05, (now - lastF) / 1000) : 0; lastF = now;
-      if (G) { stepSwell(dt); glassPass(); }                         // the glass: every frame, so it sticks to the page
-      if (!document.hidden && (G || !reduce)) raf = requestAnimationFrame(frame);
-    };
-    const start = () => { if (!raf && !document.hidden) raf = requestAnimationFrame(frame); };
-    BH.kick = start;
-    size(); start();
-    $(".intro").addEventListener("transitionend", () => { size(); start(); });   // re-level with the name once it settles
-    if (document.fonts?.ready) document.fonts.ready.then(() => { size(); start(); });
-    let rt = 0; new ResizeObserver(() => { clearTimeout(rt); rt = setTimeout(() => { size(); start(); }, 120); }).observe(hero);
-    document.addEventListener("visibilitychange", start);
-  }
-}
-
-/* ---- through the hole: "View more" lets the black hole swallow the intro and spit out the second screen; "Go back" swaps them back ---- */
-{
-  const body = document.body, warp = $("#warp"), more = $("#more"), cue = $("#hero .cue"), back = $("#back");
-  const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const tween = (ms, fn) => new Promise(res => {
-    const t0 = performance.now();
-    const st = now => { const k = Math.min(1, (now - t0) / ms); fn(k); k < 1 ? requestAnimationFrame(st) : res(); };
-    requestAnimationFrame(st);
-  });
-  // the camera turns to face the hole as it starts to zoom, so the edges of the sky never show
-  const heroParts = () => [...document.querySelectorAll(".who,#name,.type,.meta,#hero .cue")];
-  const moreParts = () => [...more.children, back];
-  // things spiral into the hole...
-  const intoHole = els => {
-    const hx = BH.cx, hy = BH.cy;
-    return els.filter(el => el.getBoundingClientRect().width).map((el, k) => {
-      const r = el.getBoundingClientRect(), dx = hx - (r.left + r.width / 2), dy = hy - (r.top + r.height / 2);
-      const sx = -dy * .1, sy = dx * .1;
-      return el.animate([
-        {transform: "translate(0,0) rotate(0) scale(1)", opacity: 1, filter: "blur(0)"},
-        {offset: .55, transform: `translate(${dx * .3 + sx}px,${dy * .3 + sy}px) rotate(-6deg) scale(.8)`, opacity: .9, filter: "blur(1px)"},
-        {transform: `translate(${dx}px,${dy}px) rotate(-14deg) scale(.05)`, opacity: 0, filter: "blur(5px)"}
-      ], {duration: 450, delay: k * 200, easing: "cubic-bezier(.55,0,.8,.3)", fill: "forwards"});
-    });
-  };
-  // ...and come out of the middle of the screen on the other side
-  const spitOut = els => els.map((el, k) => {
-    const r = el.getBoundingClientRect(), dx = BH.cx - (r.left + r.width / 2), dy = BH.cy - (r.top + r.height / 2);
-    return el.animate([
-      {transform: `translate(${dx}px,${dy}px) scale(.02)`, opacity: 0, filter: "blur(4px)"},
-      {offset: .25, opacity: 1, filter: "blur(0)"},
-      {transform: "none", opacity: 1, filter: "blur(0)"}
-    ], {duration: 480, delay: 60 + k * 200, easing: "cubic-bezier(.2,.8,.3,1)", fill: "backwards"});
-  });
-  let busy = false;
-  const travel = async toS2 => {
-    if (busy || body.classList.contains("s2") === toS2) return;
-    busy = true;
-    const swap = () => {
-      $(".intro").style.transition = "none";                     // no delayed fade-in when coming back
-      body.classList.toggle("s2", toS2); more.inert = back.inert = !toS2; $(".intro").inert = cue.inert = toS2;
-      (toS2 ? back : cue).focus({preventScroll: true});
-    };
-    if (reduce || !BH.on) {
-      await tween(300, k => warp.style.opacity = k); swap(); await tween(400, k => warp.style.opacity = 1 - k);
-      busy = false; return;
-    }
-    BH.kick && BH.kick();
-    // swallow: everything on screen gets pulled into the hole
-    const gone = intoHole(toS2 ? heroParts() : moreParts());
-    await Promise.allSettled(gone.map(a => a.finished));
-    swap(); more.scrollTop = 0;
-    gone.forEach(a => a.cancel());
-    // gulp, then spit the other screen out of the hole
-    const out = spitOut(toS2 ? moreParts() : heroParts());
-    await Promise.allSettled(out.map(a => a.finished));
-    busy = false;
-  };
-  cue.addEventListener("click", () => travel(true));
-  back.addEventListener("click", () => travel(false));
-  addEventListener("keydown", e => { if (e.key === "Escape" && body.classList.contains("s2")) travel(false); });
-}
-
 /* ---- splash ---- */
 {
   const enter = $("#enter");
@@ -960,6 +644,757 @@ void main(){
   enter.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 }
 }
+</script>
+<script>
+/* Sakura & Fuji: an ASCII shader (physically lit: normal and roughness maps, AO, soft shadows, SSS, rim light,
+   planar reflection, caustics, volumetric fog, bloom and ACES tone mapping).
+   The GPU paints the scene per pixel at 3 x 4 samples per character cell: sky, milky way, stars, a striped sun,
+   Mt Fuji (ridges, gullies, rock, snow), three ranges of foothills with village lights, drifting clouds and mist,
+   and a lake that reflects all of it through moving ripples. The cherry tree, the pagoda, the banks, lanterns and
+   petals are painted on a 2D canvas and laid over it. Then every cell picks the printable ASCII character whose
+   shape best matches the light inside it, and draws it in the colour of the scene beneath. */
+(() => {
+const $ = s => document.querySelector(s);
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+let reduce = RM.matches;
+const rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[(Math.random() * a.length) | 0];
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const SEED = 1 + ((Math.random() * 2147483000) | 0);
+let seed = SEED; const srnd = () => (seed = (seed * 16807) % 2147483647, (seed - 1) / 2147483646), sr = (a, b) => a + srnd() * (b - a);
+const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
+const vn = (x, y) => { const i = Math.floor(x), j = Math.floor(y), f = x - i, g = y - j, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g);
+  return mix(mix(h2(i, j), h2(i + 1, j), u), mix(h2(i, j + 1), h2(i + 1, j + 1), u), v); };
+const fbm = (x, y, o = 4) => { let s = 0, a = .5; for (let k = 0; k < o; k++) { s += a * vn(x, y); x = x * 2.03 + 1.7; y = y * 2.03 + 9.2; a *= .5; } return s; };
+const rgb = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
+const lerp3 = (a, b, k) => [mix(a[0], b[0], k), mix(a[1], b[1], k), mix(a[2], b[2], k)];
+
+const T = {
+  sky: [[3, 1, 6], [12, 5, 22], [52, 16, 44], [214, 86, 100]], sun: [[255, 214, 140], [255, 104, 90]], sunGlow: [255, 120, 90],
+  ranges: [[176, 96, 150], [118, 60, 118], [72, 38, 86]], fuji: {lit: [214, 132, 172], shade: [78, 42, 92], snow: [255, 230, 236], snowShade: [206, 140, 180]},
+  cloud: [255, 176, 170], water: [18, 8, 26], hill: [8, 3, 12], hillLit: [46, 16, 34], pag: [[214, 54, 74], [124, 22, 38], [42, 8, 16]],
+  bloom: [[255, 232, 240], [255, 186, 210], [246, 130, 172], [190, 72, 128]], wood: [[30, 14, 24], [60, 32, 48], [96, 56, 74]],
+  petal: ["#ffd0e0", "#ffa8c8", "#fff0f5"], milky: .35, glow: .16, font: 6.4,
+  ramp: " " + Array.from({length: 94}, (_, i) => String.fromCharCode(33 + i)).join("")
+};
+const SX = 3, SY = 4;   // scene samples per character cell
+const cv = $("#bg");
+const fxc = document.createElement("canvas"); fxc.setAttribute("aria-hidden", "true");
+fxc.style.cssText = "position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none"; cv.after(fxc);
+const g = fxc.getContext("2d");
+let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, LW = 0, LH = 0, L = null, CW = 4, CH = 7;
+let layers = {}, tree = null, OV = null, ox = null, quality = 0;
+let petals = [], birds = null, shoot = null, lanterns = [], ripples = [];
+let gust = 0, gustDir = 1, t = 0, par = 0, wipe = null;
+const mouse = {x: -1e4, y: -1e4, vx: 0, on: false};
+addEventListener("pointermove", e => { mouse.vx = e.clientX - mouse.x; mouse.x = e.clientX; mouse.y = e.clientY; mouse.on = true; }, {passive: true});
+document.addEventListener("pointerleave", () => { mouse.on = false; mouse.x = mouse.y = -1e4; });
+
+/* ---------- layout ---------- */
+function layout() {
+  const d = W >= 992;
+  L = d ? {fuji: {cx: W * .45, base: H * .8, hw: Math.max(W * .44, 520), mh: H * .5},
+           tree: {bx: W * .81, by: H * .935, ht: Math.min(H * .72, W * .34)}, mini: {bx: W * .405, by: H * .86, ht: H * .16},
+           bankR: {x0: W * .63, y: H * .9}, hillL: {x1: W * .47, y: H * .88, px: W * .3, py: H * .8}, pag: {x: W * .33, y: H * .825, h: H * .2},
+           torii: {x: W * .55, y: H * .93, h: H * .1}, lake: [W * .44, W * .66]}
+        : {fuji: {cx: W * .36, base: H * .58, hw: W * .72, mh: H * .27},
+           tree: {bx: W * .86, by: H * .645, ht: Math.min(H * .31, W * .56)}, mini: null,
+           bankR: {x0: W * .5, y: H * .635}, hillL: {x1: W * .62, y: H * .645, px: W * .18, py: H * .6}, pag: {x: W * .2, y: H * .612, h: H * .09},
+           torii: null, lake: [W * .45, W * .6]};
+  const f = L.fuji; f.top = f.base - f.mh; L.hz = f.base;
+  L.sun = d ? {x: f.cx - f.hw * .36, y: f.top + f.mh * .16, r: f.mh * .3} : {x: f.cx - f.hw * .3, y: f.top - f.mh * .1, r: f.mh * .3};
+}
+const mk = (w = LW, h = LH, read = false) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d", read ? {willReadFrequently: true} : undefined)]; };
+const world = x => x.setTransform(LW / W, 0, 0, LH / H, 0, 0);
+
+
+/* ---------- the GPU ----------
+   Light is computed in linear HDR (stored in 8-bit textures as sqrt(c/4)), then bloomed and ACES tone-mapped
+   before each cell picks its character. */
+const NOISE = `
+float hash(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+float vn(vec2 p){vec2 i=floor(p),f=fract(p),u=f*f*(3.-2.*f);
+  return mix(mix(hash(i),hash(i+vec2(1.,0.)),u.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),u.x),u.y);}
+float fbm(vec2 p,int o){float s=0.,a=.5;for(int k=0;k<8;k++){if(k>=o)break;s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}
+vec4 enc(vec3 c,float a){return vec4(sqrt(clamp(c/4.,0.,1.)),a);}
+vec3 dec(vec4 e){return e.rgb*e.rgb*4.;}`;
+const COMMON = `precision highp float;
+uniform vec2 uView,uSub;uniform float uT,uMilky;uniform vec4 uFuji;uniform vec3 uSun;uniform vec2 uLake;
+uniform vec3 uSky[4];uniform vec3 uSunC[2];uniform vec3 uGlowC;uniform vec3 uRange[3];uniform vec3 uFL,uFS,uSN,uSNS,uCloud,uWater;
+${NOISE}
+const vec3 LDIR=vec3(-.8,-.35,.5);          // toward the sun: left, a little up, toward us (x right, y down, z to the viewer)
+float fujiY(float x){float u=abs(x-uFuji.x)/uFuji.z;if(u>=1.)return 1e9;float top=uFuji.y-uFuji.w;
+  if(u<.07)return top+uFuji.w*(.012*sin(x*.09)+.01*(1.-u/.07)*sin(x*.21));
+  return uFuji.y-uFuji.w*pow(1.-(u-.07)/.93,1.75);}
+float ridge(float k,float x){float amp=uFuji.w*(k<.5?.13:k<1.5?.09:.06),base=uFuji.y+uFuji.w*(k<.5?0.:k<1.5?.015:.03);
+  return base-amp*(fbm(vec2(x*.0045+k*17.,k*3.1),5)*1.3-.2)-amp*.25;}
+vec2 P(){return gl_FragCoord.xy/uSub*uView;}
+vec3 sunLight(){return mix(uGlowC,vec3(1.,.86,.8),.62)*1.7;}
+vec3 ambient(){return mix(uSky[2],uSky[3],.5)*.4+vec3(.07,.06,.12);}
+`;
+// ---- once per resize: sky, sun, milky way, a physically lit Mt Fuji, lit foothills. Alpha = open sky.
+const STATIC_FS = COMMON + `
+vec2 fq(vec2 p){float top=uFuji.y-uFuji.w;return vec2((p.x-uFuji.x)/(p.y-top+uFuji.w*.09),(p.y-top)/uFuji.w);}
+float ridges(vec2 q){float w=fbm(vec2(q.x*5.,q.y*3.),5)*3.2;return abs(sin(q.x*30.+w))*.75+abs(sin(q.x*77.+w*2.3))*.25;}
+float fh(vec2 p){vec2 q=fq(p);                      // procedural height of the surface: ridges, rock, grit
+  return ridges(q)*.6+fbm(q*vec2(60.,30.),5)*.3+fbm(q*vec2(190.,95.),3)*.1;}
+void main(){
+  vec2 p=P();float hz=uFuji.y,top=uFuji.y-uFuji.w,sky=1.;
+  float k=clamp(p.y/hz,0.,1.);
+  vec3 c=k<.45?mix(uSky[0],uSky[1],k/.45):k<.82?mix(uSky[1],uSky[2],(k-.45)/.37):mix(uSky[2],uSky[3],(k-.82)/.18);
+  c+=uSky[3]*.16*pow(max(0.,1.-length(p-vec2(uFuji.x,hz))/(uFuji.z*1.1)),2.);
+  float ds=length(p-uSun.xy);
+  c+=uGlowC*(.45*exp(-ds/(uSun.z*.8))+.08*exp(-ds/(uSun.z*3.5)));
+  float by=mix(uView.y*.02,uView.y*.55,p.x/uView.x),dist=(p.y-by)/(uView.y*.13);
+  float band=exp(-dist*dist)*uMilky*(fbm(p*vec2(.006,.012),6)*1.4-.25);
+  float lane=smoothstep(.58,.68,fbm(p*vec2(.02,.03)+40.,6));
+  c+=vec3(.06,.05,.09)*clamp(band*(1.-lane*.5),0.,1.)*(1.-smoothstep(hz*.7,hz,p.y)*.6);
+  c+=vec3(1.,.95,1.)*step(.993,hash(floor(p*1.4)))*clamp(band*3.,0.,1.)*.6;
+  if(ds<uSun.z+1.){                                  // the sun is emissive: far above 1, it blooms
+    vec3 sc=mix(uSunC[0],uSunC[1],clamp((p.y-(uSun.y-uSun.z))/(2.*uSun.z),0.,1.))*(2.+.35*fbm(vec2(p.x*.02,p.y*.3),3));
+    float rel=(p.y-uSun.y)/uSun.z,cut=0.;
+    for(int i=0;i<7;i++){float yy=.12+float(i)*.13,hh=.02+float(i)*.014;cut=max(cut,step(yy,rel)*step(rel,yy+hh));}
+    c=mix(c,sc,(1.-cut)*smoothstep(uSun.z+1.,uSun.z-1.,ds));
+  }
+  vec3 L=normalize(LDIR),V=vec3(0.,0.,1.),Hv=normalize(L+V),sunC=sunLight(),amb=ambient();
+  // ---- Mt Fuji
+  float s=fujiY(p.x);
+  if(p.y>=s-1.&&p.y<=hz+40.){
+    vec2 q=fq(p);float rel=q.y,rv=ridges(q),h0=fh(p);
+    float e=1.5,hx=fh(p+vec2(e,0.)),hy=fh(p+vec2(0.,e));
+    float side=clamp((p.x-uFuji.x)/(uFuji.z*.45),-1.,1.);
+    vec3 N=normalize(vec3(side*.85-(hx-h0)/e*9.,-.3-(hy-h0)/e*9.,1.));          // normal mapping on the cone
+    float rock=fbm(q*vec2(60.,30.),5),micro=fbm(q*vec2(190.,95.),3);
+    float sl=.2+.2*fbm(vec2(q.x*6.+3.,1.3),5)+.26*pow(1.-rv,5.)*(1.-rel*.4)+(fbm(vec2(q.x*40.,rel*14.),4)-.5)*.08;
+    float snow=1.-smoothstep(sl,sl+.04,rel);
+    float rough=mix(mix(.72,.95,rock),mix(.3,.55,micro),snow);                    // roughness map: glazed snow, rough rock
+    // ambient occlusion: cavities sit below the average of their surroundings
+    float hav=(fh(p+vec2(6.,0.))+fh(p-vec2(6.,0.))+fh(p+vec2(0.,6.))+fh(p-vec2(0.,6.)))*.25;
+    float ao=clamp(1.-(hav-h0)*3.2,.3,1.)*mix(.65,1.,rv);
+    // soft directional shadows: march toward the sun over the height field
+    vec2 ld=normalize(L.xy);float sh=1.;
+    for(int i=1;i<=10;i++){float tt=float(i)*4.5;sh=min(sh,smoothstep(-.05,.07,h0+tt*.05-fh(p+ld*tt)));}
+    sh=mix(.5,1.,sh);
+    float ndl=dot(N,L),wrap=mix(.12,.5,snow);
+    float dif=max((ndl+wrap)/(1.+wrap),0.);
+    float F=.04+.96*pow(1.-max(dot(N,V),0.),5.);
+    float spec=pow(max(dot(N,Hv),0.),mix(4.,90.,1.-rough))*(1.-rough)*(.25+F)*.8;
+    vec3 alb=mix(mix(uFS,uFL,.5)*.42*(.8+.35*step(.7,micro)),mix(uSNS,uSN,.65)*(.92+.14*micro),snow);
+    vec3 col=alb*(amb*ao+sunC*dif*sh)+sunC*spec*sh;
+    // subsurface scattering: light bleeds through the snow into shadow, warm and soft
+    float sss=smoothstep(-.5,.25,ndl)*(1.-max(ndl,0.))*(1.-sh*.5)*snow;
+    col+=uSNS*vec3(1.,.5,.55)*sunC*sss*.45*ao;
+    // Fresnel rim light on the sunlit edge of the silhouette
+    float rim=exp(-(p.y-s)/2.2)*(.45+.55*F)*mix(1.,.25,smoothstep(-.2,.4,side));
+    col+=sunC*uSunC[0]*rim*.45;
+    col=mix(col,uRange[0]*.7,smoothstep(.62,1.,rel)*.55);                       // aerial perspective at the foot
+    float m=smoothstep(s-1.,s+.6,p.y);c=mix(c,col,m);sky*=1.-m;
+  }
+  // ---- foothills: normal from the ridge slope, occlusion in the valleys, rim light on the crests
+  for(int i=0;i<3;i++){
+    float fk=float(i),r=ridge(fk,p.x);
+    if(i==2)r-=vn(vec2(p.x*.28,3.))*4.5+vn(vec2(p.x*.9,7.))*1.5;
+    if(p.y>=r){
+      float amp=uFuji.w*(i==0?.13:i==1?.09:.06),dr=ridge(fk,p.x+3.)-ridge(fk,p.x-3.);
+      vec3 N=normalize(vec3(dr/6.*2.5,-.4,1.)+vec3((fbm(p*.06+fk,3)-.5)*.5,0.,0.));
+      float d=clamp((p.y-r)/(amp+20.),0.,1.),ao=mix(1.,.55,d);
+      vec3 col=uRange[i]*.55*(amb*ao+sunC*max(dot(N,normalize(LDIR)),0.)*.55)+sunC*uSunC[0]*exp(-(p.y-r)/1.6)*.35*(1.-fk*.3);
+      col=mix(col,uRange[0]*.6,.25*(2.-fk)/2.);
+      float m=smoothstep(r,r+.8,p.y);c=mix(c,col,m);sky*=1.-m;
+    }
+  }
+  gl_FragColor=enc(c,sky);
+}`;
+// ---- every frame, at quarter resolution: the soft stuff (lit clouds, mist, fog, light shafts).
+//      Stored as what it adds (rgb) and how much of the scene behind still shows (alpha).
+const VOL_FS = COMMON + `
+uniform sampler2D uBG;uniform float uPar;
+float clouds(vec2 p){
+  float cy=uFuji.y-uFuji.w*.36,th=uFuji.w*.075;
+  float d=smoothstep(.42,.82,fbm(vec2(p.x*.0035-uT*.012,p.y*.012+uT*.006),6))*exp(-pow((p.y-cy)/th,2.));
+  d+=smoothstep(.55,.9,fbm(vec2(p.x*.002-uT*.008,p.y*.03-uT*.004),5))*exp(-pow((p.y-(uFuji.y-uFuji.w*1.18))/(uFuji.w*.06),2.))*.6;
+  return d;}
+void main(){
+  vec2 p=P();float hz=uFuji.y;
+  vec3 add=vec3(0.);float tr=1.;
+  float cd=clouds(p);
+  if(cd>.005){float cs=clouds(p+normalize(LDIR.xy)*12.)+clouds(p+normalize(LDIR.xy)*26.)*.6;   // light marched through the cloud
+    float tt=exp(-cs*1.6),near=exp(-length(p-uSun.xy)/(uSun.z*3.)),a=cd*.65;
+    add=(uCloud*(ambient()*.5+sunLight()*.45*tt)+sunLight()*uSunC[0]*near*(1.-cd)*.6)*a;tr=1.-a;}
+  float mist=exp(-pow((p.y-(hz-uFuji.w*.02))/(uFuji.w*.04),2.))*smoothstep(.35,.8,fbm(vec2(p.x*.004-uT*.02,p.y*.05),5))*.42;
+  add=add*(1.-mist)+uCloud*.75*mist;tr*=1.-mist;
+  float fd=clamp(exp(-max(hz-p.y,0.)/(uFuji.w*.2))*.42*(.55+.9*fbm(vec2(p.x*.003-uT*.015,p.y*.02+uT*.01),4))+.04,0.,1.);
+  vec2 dir=uSun.xy-p;float shaft=0.;
+  for(int i=0;i<16;i++){vec2 s=p+dir*(float(i)+.5)/16.;
+    shaft+=texture2D(uBG,(s+vec2(uPar*4.,0.))/uView).a*exp(-length(s-uSun.xy)/(uSun.z*2.6));}
+  shaft/=16.;
+  float phase=1.+2.5*exp(-length(p-uSun.xy)/(uSun.z*4.)),a2=fd*.38;
+  add=add*(1.-a2)+(ambient()*.6+sunLight()*.1*phase)*a2+uGlowC*shaft*(.15+fd)*.45;tr*=1.-a2;
+  gl_FragColor=enc(add,tr);
+}`;
+// ---- every frame, full resolution: stars, village lights, the lake, the overlay
+const SCENE_FS = COMMON + `
+uniform sampler2D uBG,uOV,uVol;uniform float uPar;uniform vec3 uRip[24];
+vec3 above(vec2 p){
+  vec4 b=texture2D(uBG,(p+vec2(uPar*4.,0.))/uView);vec3 c=dec(b);float hz=uFuji.y;
+  if(b.a>.5){vec2 cell=floor(p/2.3);float h=hash(cell);
+    if(h>.982){vec2 sp=(cell+vec2(hash(cell+1.3),hash(cell+2.7)))*2.3;
+      c+=vec3(1.,.95,1.)*smoothstep(1.1,0.,length(p-sp))*(.55+.45*sin(uT*(1.+h*4.)+h*90.))*(h-.982)/.018*2.6;}}
+  if(abs(p.y-hz)<uFuji.w*.09){float cell=floor(p.x/8.),h=hash(vec2(cell,7.));   // village lights are emissive
+    if(h>.55){float lx=(cell+h)*8.,ly=ridge(2.,lx-uPar*7.)+3.+h*12.;
+      c+=vec3(1.,.7,.38)*smoothstep(1.4,0.,length(p-vec2(lx,ly)))*(.5+.45*sin(uT*(.6+h*2.5)+h*50.))*3.5;}}
+  vec4 v=texture2D(uVol,p/uView);
+  return c*v.a+dec(v);}
+float wave(vec2 p,float k){float s=.5+k*2.;return fbm(vec2(p.x*.03/s,p.y*.22/s-uT*.45),3)+sin(p.y*.55/s-uT*1.5+p.x*.004)*.12;}
+float caustic(vec2 uv){
+  vec2 q=mod(uv*6.2832,6.2832)-250.,i=q;float c=1.;
+  for(int n=0;n<4;n++){float t=uT*.45*(1.-3.5/float(n+1));
+    i=q+vec2(cos(t-i.x)+sin(t+i.y),sin(t-i.y)+cos(t+i.x));
+    c+=1./length(vec2(q.x/(sin(i.x+t)/.005),q.y/(cos(i.y+t)/.005)));}
+  c=1.17-pow(c/4.,1.4);return pow(abs(c),8.);}
+void main(){
+  vec2 p=P();float hz=uFuji.y;vec3 c;
+  if(p.y<hz)c=above(p);
+  else{
+    float d=p.y-hz,k=d/(uView.y-hz);
+    float h0=wave(p,k),gx=wave(p+vec2(1.5,0.),k)-h0,gy=wave(p+vec2(0.,1.5),k)-h0;
+    for(int i=0;i<24;i++){vec3 r=uRip[i];if(r.z<=0.)continue;
+      vec2 rv=(p-r.xy)*vec2(1.,3.);float rad=r.z*20.,ln=length(rv),w=exp(-pow((ln-rad)/1.6,2.))*max(0.,1.-r.z/2.4);
+      gx+=rv.x/max(ln,.001)*w*.08;gy+=rv.y/max(ln,.001)*w*.08;}
+    vec3 refl=above(vec2(p.x+gx*70.*(1.+k*3.),hz-d*1.02+gy*45.));                 // planar reflection
+    float cosT=clamp(mix(.06,.6,k)+gy*1.5,0.,1.),F=.02+.98*pow(1.-cosT,5.);        // Fresnel
+    float shore=1.-smoothstep(0.,70.,min(p.x-uLake.x,uLake.y-p.x));
+    float shallow=clamp(max(smoothstep(.45,1.,k),shore),0.,1.);
+    vec3 bed=uWater*1.6*ambient()+(shallow>.01?sunLight()*vec3(1.,.85,.7)*caustic(vec2(p.x*.012,d*.045))*shallow*.35:vec3(0.));
+    c=mix(bed,refl,F);
+    float line=exp(-pow((p.x-uSun.x+gx*140.)/(uSun.z*(.35+k*1.1)),2.));
+    c+=sunLight()*uSunC[0]*line*pow(clamp(gy*10.+.55,0.,1.),8.)*1.2;
+    c+=ambient()*.35*exp(-d*.7);
+    c=mix(c,ambient()*.5,.12);
+  }
+  vec4 ov=texture2D(uOV,gl_FragCoord.xy/uSub);
+  vec3 lin=pow(ov.rgb,vec3(2.2));
+  float em=smoothstep(.85,1.,ov.r)*smoothstep(.5,.65,ov.g)*smoothstep(.75,.55,ov.b);
+  c=mix(c,lin*(1.+em*3.),ov.a);
+  gl_FragColor=enc(c,1.);
+}`;
+// ---- bloom: keep what's brighter than white, at quarter resolution, then blur it both ways
+const BRIGHT_FS = `precision highp float;
+uniform sampler2D uS;uniform vec2 uSrc,uDst;
+${NOISE}
+void main(){vec2 uv=gl_FragCoord.xy/uDst,t=1./uSrc;vec3 c=vec3(0.);
+  for(int y=0;y<2;y++)for(int x=0;x<2;x++)c+=dec(texture2D(uS,uv+(vec2(float(x),float(y))-.5)*t*1.5));
+  c*=.25;gl_FragColor=enc(max(c-1.1,0.),1.);}`;
+const BLUR_FS = `precision highp float;
+uniform sampler2D uS;uniform vec2 uDst,uDir;
+${NOISE}
+void main(){vec2 uv=gl_FragCoord.xy/uDst;vec3 c=dec(texture2D(uS,uv))*.2270;
+  c+=(dec(texture2D(uS,uv+uDir*1.385))+dec(texture2D(uS,uv-uDir*1.385)))*.3162;
+  c+=(dec(texture2D(uS,uv+uDir*3.231))+dec(texture2D(uS,uv-uDir*3.231)))*.0703;
+  gl_FragColor=enc(c,1.);}`;
+// ---- ACES filmic tone mapping of scene + bloom, shared by the two text passes
+const TONE = `
+uniform sampler2D uS,uB;uniform float uExp,uBloom;
+vec3 aces(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
+vec3 shade(vec2 uv){vec3 c=dec(texture2D(uS,uv))+dec(texture2D(uB,uv))*uBloom;return pow(aces(c*uExp),vec3(1./2.2));}`;
+const MATCH_FS = `precision highp float;
+uniform sampler2D uF;uniform vec2 uSub;uniform float uN,uT,uBand,uBandW;
+${NOISE}${TONE}
+float s(vec2 cell,float i,float j){
+  vec3 c=shade((vec2(cell.x*3.+i,cell.y*4.+j)+.5)/uSub);
+  return pow(smoothstep(.05,1.,dot(c,vec3(.3,.55,.15))),.85)+(hash(cell*3.1+vec2(i,j))-.5)*.07;}
+void main(){
+  vec2 cell=floor(gl_FragCoord.xy);
+  vec3 r0=vec3(s(cell,0.,0.),s(cell,1.,0.),s(cell,2.,0.)),r1=vec3(s(cell,0.,1.),s(cell,1.,1.),s(cell,2.,1.));
+  vec3 r2=vec3(s(cell,0.,2.),s(cell,1.,2.),s(cell,2.,2.)),r3=vec3(s(cell,0.,3.),s(cell,1.,3.),s(cell,2.,3.));
+  float m=dot(r0+r1+r2+r3,vec3(1.))/12.,idx=0.;
+  float f=1.-abs(cell.x+.5-uBand)/uBandW;
+  if(f>0.)idx=1.+floor(hash(cell+floor(uT*24.))*(uN-1.));
+  else if(m>.012){float best=1e9;
+    for(int i=1;i<128;i++){float fi=float(i);if(fi>=uN)break;float x=(fi+.5)/uN;
+      vec3 a=texture2D(uF,vec2(x,.125)).rgb,b=texture2D(uF,vec2(x,.375)).rgb,c=texture2D(uF,vec2(x,.625)).rgb,d=texture2D(uF,vec2(x,.875)).rgb;
+      vec3 da=r0-a,db=r1-b,dc=r2-c,dd=r3-d;float fm=dot(a+b+c+d,vec3(1.))/12.;
+      float e=dot(da,da)+dot(db,db)+dot(dc,dc)+dot(dd,dd)+6.*(m-fm)*(m-fm);
+      if(e<best){best=e;idx=fi;}}}
+  vec3 cc=shade((cell*vec2(3.,4.)+vec2(1.5,2.))/uSub);
+  gl_FragColor=vec4(idx/255.,smoothstep(.05,1.,dot(cc,vec3(.3,.55,.15))),0.,1.);}`;
+const DRAW_FS = `precision highp float;
+uniform sampler2D uI,uA;uniform vec2 uRes,uCell,uGrid,uSub;uniform float uN,uBand,uBandW,uGlow;
+${NOISE}${TONE}
+void main(){
+  vec2 fc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y),cell=floor(fc/uCell),lp=fract(fc/uCell);
+  vec4 id=texture2D(uI,(cell+.5)/uGrid);float idx=floor(id.r*255.+.5);
+  float a=idx<.5?0.:texture2D(uA,vec2((idx+lp.x)/uN,lp.y)).a;
+  vec3 c=shade((cell*vec2(3.,4.)+lp*vec2(3.,4.))/uSub);
+  vec3 col=c/max(max(c.r,c.g),max(c.b,.004))*(.32+.68*id.g);
+  col=mix(col,vec3(1.,.8,.92),max(0.,1.-abs(cell.x+.5-uBand)/uBandW));
+  vec3 halo=pow(aces(dec(texture2D(uB,fc/uRes))*uBloom*uExp),vec3(1./2.2));
+  gl_FragColor=vec4(c*uGlow+halo*.3+col*a,1.);}`;
+
+let GL = null;
+function initGL() {
+  const gl = cv.getContext("webgl", {alpha: false, antialias: false, premultipliedAlpha: false});
+  if (!gl) return null;
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : (console.error(gl.getShaderInfoLog(s)), null); };
+  const VS = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
+  const prog = (fsrc, names) => { const v = sh(gl.VERTEX_SHADER, VS), f = sh(gl.FRAGMENT_SHADER, fsrc); if (!v || !f) return null;
+    const p = gl.createProgram(); gl.attachShader(p, v); gl.attachShader(p, f); gl.bindAttribLocation(p, 0, "p"); gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(p)); return null; }
+    const U = {}; names.forEach(k => U[k] = gl.getUniformLocation(p, k)); return {p, U}; };
+  const common = ["uView", "uSub", "uT", "uMilky", "uFuji", "uSun", "uLake", "uSky", "uSunC", "uGlowC", "uRange", "uFL", "uFS", "uSN", "uSNS", "uCloud", "uWater"];
+  const tone = ["uS", "uB", "uExp", "uBloom"];
+  const ST = prog(STATIC_FS, common), VO = prog(VOL_FS, [...common, "uBG", "uPar"]), SC = prog(SCENE_FS, [...common, "uBG", "uOV", "uVol", "uPar", "uRip"]);
+  const BR = prog(BRIGHT_FS, ["uS", "uSrc", "uDst"]), BL = prog(BLUR_FS, ["uS", "uDst", "uDir"]);
+  const MA = prog(MATCH_FS, [...tone, "uF", "uSub", "uN", "uT", "uBand", "uBandW"]);
+  const DR = prog(DRAW_FS, [...tone, "uI", "uA", "uRes", "uCell", "uGrid", "uSub", "uN", "uBand", "uBandW", "uGlow"]);
+  if (!ST || !VO || !SC || !BR || !BL || !MA || !DR) return null;
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const tex = filt => { const t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filt); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filt);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; };
+  const T_ = {bg: tex(gl.LINEAR), vol: tex(gl.LINEAR), sc: tex(gl.LINEAR), ov: tex(gl.LINEAR), b0: tex(gl.LINEAR), b1: tex(gl.LINEAR), idx: tex(gl.NEAREST), atlas: tex(gl.NEAREST), feat: tex(gl.NEAREST)};
+  const fb = {bg: gl.createFramebuffer(), vol: gl.createFramebuffer(), sc: gl.createFramebuffer(), b0: gl.createFramebuffer(), b1: gl.createFramebuffer(), idx: gl.createFramebuffer()};
+  return {gl, ST, VO, SC, BR, BL, MA, DR, T: T_, fb, rip: new Float32Array(72), bw: 1, bh: 1, vw: 1, vh: 1, n: 1};
+}
+const UNITS = [0, 1, 4, 5, 6, 7];   // 2 and 3 hold the glyph atlas and its features, always bound
+const bindTex = (unit, t) => { const gl = GL.gl; gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
+const unbindAll = () => UNITS.forEach(u => bindTex(u, null));
+function target(name, w, h) {
+  const gl = GL.gl; unbindAll(); bindTex(7, GL.T[name]);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, GL.fb[name]); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, GL.T[name], 0);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); bindTex(7, null);
+}
+const lin = v => v.map(x => Math.pow(x / 255, 2.2));   // palette into linear light
+function setCommon(P) {
+  const gl = GL.gl, U = P.U, f = L.fuji;
+  gl.useProgram(P.p);
+  gl.uniform2f(U.uView, W, H); gl.uniform2f(U.uSub, LW, LH); gl.uniform1f(U.uMilky, T.milky);
+  gl.uniform4f(U.uFuji, f.cx, f.base, f.hw, f.mh); gl.uniform3f(U.uSun, L.sun.x, L.sun.y, L.sun.r); gl.uniform2f(U.uLake, L.lake[0], L.lake[1]);
+  gl.uniform3fv(U.uSky, T.sky.flatMap(lin)); gl.uniform3fv(U.uSunC, T.sun.flatMap(lin)); gl.uniform3fv(U.uGlowC, lin(T.sunGlow));
+  gl.uniform3fv(U.uRange, T.ranges.flatMap(lin)); gl.uniform3fv(U.uFL, lin(T.fuji.lit)); gl.uniform3fv(U.uFS, lin(T.fuji.shade));
+  gl.uniform3fv(U.uSN, lin(T.fuji.snow)); gl.uniform3fv(U.uSNS, lin(T.fuji.snowShade)); gl.uniform3fv(U.uCloud, lin(T.cloud)); gl.uniform3fv(U.uWater, lin(T.water));
+}
+const GLYPHS = 56;
+function glyphFeatures(chars, gw, gh) {
+  const n = chars.length, [c, x] = mk(gw * n, gh, true);
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `500 ${Math.min(gh * 1.02, gw / .6)}px "JetBrains Mono",monospace`;
+  for (let i = 1; i < n; i++) x.fillText(chars[i], i * gw + gw / 2, gh * .54);
+  const px = x.getImageData(0, 0, c.width, gh).data, feat = new Float32Array(n * 12);
+  for (let i = 0; i < n; i++) for (let ry = 0; ry < 4; ry++) for (let rx = 0; rx < 3; rx++) {
+    let s = 0, k = 0;
+    const y0 = Math.floor(ry * gh / 4), y1 = Math.max(y0 + 1, Math.floor((ry + 1) * gh / 4)), x0 = Math.floor(rx * gw / 3), x1 = Math.max(x0 + 1, Math.floor((rx + 1) * gw / 3));
+    for (let y = y0; y < y1; y++) for (let xx = x0; xx < x1; xx++) { s += px[(y * c.width + i * gw + xx) * 4 + 3]; k++; }
+    feat[i * 12 + ry * 3 + rx] = s / (k * 255);
+  }
+  return {c, feat};
+}
+function glAtlas(gw, gh) {
+  const gl = GL.gl, all = T.ramp, {feat: f0} = glyphFeatures(all, gw, gh), N = all.length;
+  // farthest-point selection: start from the blank and the densest glyph, then keep adding the one least like any chosen
+  const dist = (i, j) => { let s = 0; for (let k = 0; k < 12; k++) { const d = f0[i * 12 + k] - f0[j * 12 + k]; s += d * d; } return s; };
+  let dense = 1; for (let i = 1; i < N; i++) { let a = 0, b = 0; for (let k = 0; k < 12; k++) { a += f0[i * 12 + k]; b += f0[dense * 12 + k]; } if (a > b) dense = i; }
+  const pickd = [0, dense], md = Array.from({length: N}, (_, i) => Math.min(dist(i, 0), dist(i, dense)));
+  while (pickd.length < Math.min(GLYPHS, N)) { let best = -1, bv = -1; for (let i = 1; i < N; i++) if (!pickd.includes(i) && md[i] > bv) { bv = md[i]; best = i; }
+    pickd.push(best); for (let i = 0; i < N; i++) md[i] = Math.min(md[i], dist(i, best)); }
+  const chars = pickd.map(i => all[i]).join(""), n = chars.length, {c, feat} = glyphFeatures(chars, gw, gh);
+  let mx = 0; for (const v of feat) mx = Math.max(mx, v);
+  const buf = new Uint8Array(n * 4 * 4);
+  for (let i = 0; i < n; i++) for (let ry = 0; ry < 4; ry++) for (let rx = 0; rx < 3; rx++) buf[(ry * n + i) * 4 + rx] = Math.round(feat[i * 12 + ry * 3 + rx] / mx * 255);
+  unbindAll();
+  bindTex(2, GL.T.atlas); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c);
+  bindTex(3, GL.T.feat); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, n, 4, 0, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+  GL.n = n;
+}
+const EXPOSURE = 1.15, BLOOM = .55;
+function glSize() {
+  const gl = GL.gl;
+  GL.bw = Math.ceil(LW / 4); GL.bh = Math.ceil(LH / 4); GL.vw = Math.ceil(LW / 4); GL.vh = Math.ceil(LH / 4);
+  target("bg", LW, LH); target("vol", GL.vw, GL.vh); target("sc", LW, LH); target("b0", GL.bw, GL.bh); target("b1", GL.bw, GL.bh); target("idx", cols, rows);
+  glAtlas(CW, CH); const n = GL.n;
+  unbindAll();
+  setCommon(GL.ST); gl.bindFramebuffer(gl.FRAMEBUFFER, GL.fb.bg); gl.viewport(0, 0, LW, LH); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  setCommon(GL.VO); gl.uniform2f(GL.VO.U.uSub, GL.vw, GL.vh); gl.uniform1i(GL.VO.U.uBG, 4);
+  setCommon(GL.SC); gl.uniform1i(GL.SC.U.uBG, 4); gl.uniform1i(GL.SC.U.uOV, 5); gl.uniform1i(GL.SC.U.uVol, 7);
+  const B = GL.BR; gl.useProgram(B.p); gl.uniform1i(B.U.uS, 6); gl.uniform2f(B.U.uSrc, LW, LH); gl.uniform2f(B.U.uDst, GL.bw, GL.bh);
+  const BL = GL.BL; gl.useProgram(BL.p); gl.uniform1i(BL.U.uS, 0); gl.uniform2f(BL.U.uDst, GL.bw, GL.bh);
+  for (const P of [GL.MA, GL.DR]) { gl.useProgram(P.p); gl.uniform1i(P.U.uS, 6); gl.uniform1i(P.U.uB, 0); gl.uniform1f(P.U.uExp, EXPOSURE); gl.uniform1f(P.U.uBloom, BLOOM); }
+  const M = GL.MA; gl.useProgram(M.p); gl.uniform1i(M.U.uF, 3); gl.uniform2f(M.U.uSub, LW, LH); gl.uniform1f(M.U.uN, n);
+  const D = GL.DR; gl.useProgram(D.p); gl.uniform1i(D.U.uI, 1); gl.uniform1i(D.U.uA, 2);
+  gl.uniform2f(D.U.uRes, cv.width, cv.height); gl.uniform2f(D.U.uCell, CW, CH); gl.uniform2f(D.U.uGrid, cols, rows);
+  gl.uniform2f(D.U.uSub, LW, LH); gl.uniform1f(D.U.uN, n); gl.uniform1f(D.U.uGlow, T.glow);
+}
+function pass(fbName, w, h) { const gl = GL.gl; gl.bindFramebuffer(gl.FRAMEBUFFER, fbName ? GL.fb[fbName] : null); gl.viewport(0, 0, w, h); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+function glDraw() {
+  const gl = GL.gl, band = wipe ? wipe.x / (W / cols) : -1e5, bw = 110 / (W / cols), X = GL.T;
+  if (!GL.n) return;
+  unbindAll();
+  // 1: clouds, mist, fog and light shafts at quarter resolution
+  bindTex(4, X.bg);
+  const V = GL.VO; gl.useProgram(V.p); gl.uniform1f(V.U.uT, t); gl.uniform1f(V.U.uPar, par);
+  pass("vol", GL.vw, GL.vh);
+  // 2: the moving scene, in HDR
+  bindTex(7, X.vol); bindTex(5, X.ov); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, OV);
+  const S = GL.SC; gl.useProgram(S.p); gl.uniform1f(S.U.uT, t); gl.uniform1f(S.U.uPar, par);
+  GL.rip.fill(0); ripples.slice(-24).forEach((r, i) => GL.rip.set([r.x, r.y, r.age], i * 3)); gl.uniform3fv(S.U.uRip, GL.rip);
+  pass("sc", LW, LH);
+  // 2: bloom: bright parts at quarter size, blurred across then down
+  bindTex(6, X.sc); gl.useProgram(GL.BR.p); pass("b0", GL.bw, GL.bh);
+  const BL = GL.BL; gl.useProgram(BL.p);
+  bindTex(0, X.b0); gl.uniform2f(BL.U.uDir, 1.6 / GL.bw, 0); pass("b1", GL.bw, GL.bh);
+  bindTex(0, X.b1); gl.uniform2f(BL.U.uDir, 0, 1.6 / GL.bh); pass("b0", GL.bw, GL.bh);
+  bindTex(0, X.b0);
+  // 3: tone-map and pick a character per cell
+  const M = GL.MA; gl.useProgram(M.p); gl.uniform1f(M.U.uT, t); gl.uniform1f(M.U.uBand, band); gl.uniform1f(M.U.uBandW, bw);
+  pass("idx", cols, rows);
+  // 4: draw the characters
+  bindTex(1, X.idx);
+  const D = GL.DR; gl.useProgram(D.p); gl.uniform1f(D.U.uBand, band); gl.uniform1f(D.U.uBandW, bw);
+  pass(null, cv.width, cv.height);
+}
+
+/* ---------- build ---------- */
+function size() {
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = innerWidth; H = innerHeight;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); fxc.width = cv.width; fxc.height = cv.height;
+  const Q = (dpr >= 1.5 ? [[5, 9], [6, 11], [7, 13]] : [[4, 7], [5, 9], [6, 11]])[quality];
+  CW = Q[0]; CH = Q[1];   // whole device pixels per character; bigger on devices that can't keep up
+  cols = Math.ceil(cv.width / CW); rows = Math.ceil(cv.height / CH); LW = cols * SX; LH = rows * SY;
+  layout();
+  layers = {fore: paintFore(), tree: paintTree()};
+  [OV, ox] = mk(LW, LH);
+  seed = SEED + 9;
+  lanterns = L.torii ? Array.from({length: 14}, () => ({x: sr(L.lake[0], L.lake[1]), y: sr(L.hz + H * .02, H * .98), p: sr(0, 6), s: sr(.8, 1.5)})) : [];
+  if (GL) glSize();
+  if (!running) draw(0);
+}
+
+/* ---------- the overlay: everything painted on the CPU, laid over the GPU scene ---------- */
+function composeOverlay() {
+  const sx = LW / W, sy = LH / H, P = par, u = SX;
+  ox.setTransform(1, 0, 0, 1, 0, 0); ox.clearRect(0, 0, LW, LH); ox.globalAlpha = 1;
+  if (shoot) { const k = shoot.k; ox.strokeStyle = `rgba(255,255,255,${(1 - k) * .9})`; ox.lineWidth = .8 * u;
+    ox.beginPath(); ox.moveTo(shoot.x * sx, shoot.y * sy); ox.lineTo((shoot.x - shoot.dx * 70) * sx, (shoot.y - shoot.dy * 70) * sy); ox.stroke(); }
+  if (L.torii) {   // a torii standing in the water, with its reflection
+    const {x: tx, y: ty, h: th} = L.torii, X = v => (v + P * 10) * sx, Y = v => v * sy;
+    const gate = (yy, flip, a) => {
+      const F = v => flip ? 2 * yy - v : v;
+      ox.globalAlpha = a; ox.fillStyle = rgb(T.pag[0]);
+      for (const px of [tx - th * .36, tx + th * .29]) { const y1 = F(yy - th), y2 = yy; ox.fillRect(X(px), Y(Math.min(y1, y2)), th * .07 * sx, th * sy); }
+      ox.fillRect(X(tx - th * .45), Y(Math.min(F(yy - th * .78), F(yy - th * .72))), th * .9 * sx, th * .06 * sy);
+      ox.beginPath(); ox.moveTo(X(tx - th * .62), Y(F(yy - th * 1.06))); ox.quadraticCurveTo(X(tx), Y(F(yy - th * .9)), X(tx + th * .62), Y(F(yy - th * 1.06)));
+      ox.lineTo(X(tx + th * .56), Y(F(yy - th * .93))); ox.quadraticCurveTo(X(tx), Y(F(yy - th * .8)), X(tx - th * .56), Y(F(yy - th * .93))); ox.fill();
+      ox.fillStyle = rgb(T.pag[2]); ox.fillRect(X(tx - th * .4), Y(Math.min(F(yy - th * 1.0), F(yy - th * .97))), th * .8 * sx, th * .03 * sy);
+    };
+    gate(ty, true, .22); gate(ty, false, 1); ox.globalAlpha = 1;
+  }
+  for (const l of lanterns) {   // paper lanterns drifting on the lake: a glow, a lit paper body, a long reflection
+    const lx = (l.x + Math.sin(t * .3 + l.p) * 8 + P * 10) * sx, ly = l.y * sy, fl = .8 + .2 * Math.sin(t * 7 + l.p) * Math.sin(t * 3.1 + l.p * 2), ls = l.s * u;
+    const gr = ox.createRadialGradient(lx, ly, 0, lx, ly, 4 * ls); gr.addColorStop(0, `rgba(255,190,110,${.5 * fl})`); gr.addColorStop(1, "rgba(255,140,80,0)");
+    ox.fillStyle = gr; ox.fillRect(lx - 5 * ls, ly - 5 * ls, 10 * ls, 10 * ls);
+    ox.fillStyle = `rgba(255,222,160,${fl})`; ox.fillRect(lx - .55 * ls, ly - .8 * ls, 1.1 * ls, 1 * ls);
+    ox.fillStyle = `rgba(90,30,30,${fl})`; ox.fillRect(lx - .6 * ls, ly + .2 * ls, 1.2 * ls, .2 * ls);
+    for (let k = 0; k < 6; k++) { ox.fillStyle = `rgba(255,170,100,${.32 * fl * (1 - k / 6)})`; ox.fillRect(lx - .35 * ls + Math.sin(t * 3 + k + l.p) * .3 * ls, ly + (.5 + k * .55) * ls, .7 * ls, .4 * ls); }
+  }
+  ox.drawImage(layers.fore, P * 12 * sx, 0);
+  const tl = layers.tree, top = Math.max(0, Math.floor((L.tree.by - L.tree.ht * 1.25) / H * LH));
+  for (let y0 = top; y0 < LH; y0 += 8) {   // the tree sways in thin horizontal strips
+    const hh = Math.min(8, LH - y0), wy = (y0 + hh / 2) / LH * H - L.tree.by;
+    ox.drawImage(tl, 0, y0, LW, hh, (sway(wy) + P * 12) * sx, y0, LW, hh);
+  }
+  for (const p of petals) {   // petals: little tumbling ovals, a lit side and a shaded side
+    if (p.txt) continue;
+    const a = Math.min(1, p.life), rx = .5 * p.z * u, ry = .32 * p.z * u * (.3 + .7 * Math.abs(Math.cos(p.rot)));
+    ox.globalAlpha = a; ox.fillStyle = p.col;
+    ox.beginPath(); ox.ellipse(p.x * sx, p.y * sy, rx, ry, p.rot, 0, 6.283); ox.fill();
+  }
+  ox.globalAlpha = 1;
+}
+
+/* ---------- motion ---------- */
+const sway = y => { const h = clamp(-y / tree.ht, 0, 1.3); return (Math.sin(t * .9 - y * .004) * 6 + Math.sin(t * 2.3 + y * .02) * 1.4 + gust * 30 * gustDir) * h * h; };
+const wind = () => Math.sin(t * .35) * .5 + Math.sin(t * .13 + 1) * .35 + gust * 7 * gustDir;
+function spawnPetal(x, y, o = {}) {
+  const z = rnd(.5, 1.6);
+  petals.push(Object.assign({x, y, z, vx: rnd(-.3, .3), vy: rnd(.2, .6), ch: pick("*'`,.~"), col: pick(T.petal),
+    rot: Math.random() * 6.28, vr: rnd(-.07, .07), seed: Math.random() * 100, life: 1, fade: 0, size: 1, land: rnd(L.hz + 6, H * 1.05)}, o));
+}
+function stepPetals(dt) {
+  const k = dt * 60, rate = 1 + gust * 7;
+  for (let i = 0; i < rate * k; i++) {
+    if (Math.random() > rate * k - i) break;
+    const c = pick(tree.clusters);
+    spawnPetal(L.tree.bx + c[0] + sway(c[1]) + rnd(-c[2], c[2]), L.tree.by + c[1] + rnd(-c[2] * .5, c[2] * .5));
+  }
+  if (Math.random() < .3 * k) spawnPetal(rnd(-50, W), -10);
+  const w = wind();
+  for (let i = petals.length - 1; i >= 0; i--) {
+    const p = petals[i];
+    p.vx += ((w * p.z + Math.sin(t * 1.7 + p.seed) * .6) - p.vx) * .03 * k;
+    p.vy += ((.45 + .25 * p.z + Math.sin(t * 2.3 + p.seed * 3) * .35) - p.vy) * .03 * k;
+    if (mouse.on) { const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 19600) { const f = (1 - Math.sqrt(d2) / 140) * .9; p.vx += dx / 140 * f * k + mouse.vx * .02 * f; p.vy += dy / 140 * f * k; } }
+    p.x += p.vx * k; p.y += p.vy * k; p.rot += (p.vr + p.vx * .012) * k;
+    if (p.fade) { p.life -= p.fade * dt; if (p.life <= 0) { petals.splice(i, 1); continue; } }
+    if (!p.txt && p.y > p.land && p.x > L.lake[0] && p.x < L.lake[1]) {   // it lands on the lake: a ring spreads
+      ripples.push({x: p.x, y: p.y, age: 0}); petals.splice(i, 1); continue; }
+    if (p.y > H + 20 || p.x > W + 60 || p.x < -80 || p.y < -240) petals.splice(i, 1);
+  }
+  for (let i = ripples.length - 1; i >= 0; i--) { ripples[i].age += dt; if (ripples[i].age > 2.4) ripples.splice(i, 1); }
+  if (ripples.length > 24) ripples.splice(0, ripples.length - 24);
+  if (petals.length > 700) petals.splice(0, petals.length - 700);
+}
+
+function pagoda(x, cx, by, h) {   // five storeys, upturned eaves, a spire with rings
+  const P = T.pag; let y = by;
+  x.fillStyle = rgb(P[2]); x.fillRect(cx - h * .2, y - h * .035, h * .4, h * .035); y -= h * .035;
+  for (let i = 0; i < 5; i++) {
+    const w = h * .3 * (1 - i * .12), bh = h * .085, rw = w * .78, rh = h * .05;
+    x.fillStyle = rgb(P[2]); x.fillRect(cx - w * .5, y - bh, w, bh);
+    x.fillStyle = rgb(P[1]); x.fillRect(cx - w * .5, y - bh, w * .14, bh);   // lit side
+    x.fillStyle = "rgb(255,196,120)"; for (let k = -1; k <= 1; k++) x.fillRect(cx + k * w * .28 - w * .06, y - bh * .78, w * .12, bh * .5);   // lantern-lit windows
+    y -= bh;
+    x.fillStyle = rgb(P[0]); x.beginPath();
+    x.moveTo(cx - rw * 1.08, y - rh * .55); x.quadraticCurveTo(cx - rw * .9, y + rh * .05, cx - rw * .6, y + rh * .1);
+    x.lineTo(cx + rw * .6, y + rh * .1); x.quadraticCurveTo(cx + rw * .9, y + rh * .05, cx + rw * 1.08, y - rh * .55);
+    x.quadraticCurveTo(cx + rw * .55, y - rh * .45, cx + rw * .35, y - rh); x.lineTo(cx - rw * .35, y - rh);
+    x.quadraticCurveTo(cx - rw * .55, y - rh * .45, cx - rw * 1.08, y - rh * .55); x.fill();
+    x.strokeStyle = rgb(P[0].map(v => v * 1.4)); x.lineWidth = Math.max(1, h * .006); x.beginPath();
+    x.moveTo(cx - rw * 1.08, y - rh * .55); x.quadraticCurveTo(cx - rw * .55, y - rh * .45, cx - rw * .35, y - rh); x.stroke();
+    y -= rh;
+  }
+  x.fillStyle = rgb(P[1]); x.fillRect(cx - h * .008, y - h * .17, h * .016, h * .17);
+  for (let k = 0; k < 6; k++) x.fillRect(cx - h * .024, y - h * .03 - k * h * .022, h * .048, h * .007);
+}
+
+function paintFore() {   // the left hill with its pagoda, the right bank, both dusted with fallen petals
+  const [c, x] = mk(); world(x); seed = SEED + 11;
+  const hl = L.hillL;
+  // left hill
+  let gr = x.createLinearGradient(0, hl.py, 0, H); gr.addColorStop(0, rgb(T.hillLit)); gr.addColorStop(.25, rgb(T.hill)); gr.addColorStop(1, rgb(T.hill));
+  x.fillStyle = gr; x.beginPath(); x.moveTo(0, H);
+  const hillY = wx => { const u = (wx - hl.px) / (hl.x1 - hl.px); return wx < hl.px ? hl.py + (hl.px - wx) * .03 + fbm(wx * .01, 1) * 14
+    : mix(hl.py, hl.y, u * u) + fbm(wx * .01, 1) * 14 + sstep(.85, 1, u) * (H - hl.y); };
+  for (let wx = 0; wx <= hl.x1 + 4; wx += 3) x.lineTo(wx, hillY(wx));
+  x.lineTo(hl.x1 + 4, H); x.closePath(); x.fill();
+  // little trees and pink sakura puffs on the hill
+  for (let wx = 0; wx < hl.x1 - 20; wx += sr(5, 12)) {
+    const yy = hillY(wx), pink = srnd() < .35, r = sr(4, 10) * (L.pag.h / 180 + .4);
+    x.fillStyle = pink ? rgb(lerp3(T.bloom[2], T.hill, .35)) : rgb(lerp3(T.hillLit, T.hill, .4));
+    x.beginPath(); x.ellipse(wx, yy - r * .6, r * 1.1, r, 0, 0, 6.283); x.fill();
+    if (pink) { x.fillStyle = rgb(T.bloom[1], .8); x.beginPath(); x.ellipse(wx - r * .3, yy - r * 1.05, r * .5, r * .35, 0, 0, 6.283); x.fill(); }
+  }
+  if (L.mini) { x.save(); x.translate(L.mini.bx, hillY(L.mini.bx) + 3); drawTree(x, genTree(L.mini.ht, 202)); x.restore(); }   // a young sakura beside the pagoda
+  pagoda(x, L.pag.x, hillY(L.pag.x) + 2, L.pag.h);
+  // right bank, where the big tree stands
+  const b = L.bankR;
+  gr = x.createLinearGradient(0, b.y - 20, 0, H); gr.addColorStop(0, rgb(T.hillLit)); gr.addColorStop(.3, rgb(T.hill)); gr.addColorStop(1, rgb(T.hill));
+  x.fillStyle = gr; x.beginPath(); x.moveTo(b.x0, H);
+  const bankY = wx => b.y + Math.pow(1 - clamp((wx - b.x0) / (W * .12), 0, 1), 2) * (H - b.y) + fbm(wx * .012, 4) * 10 - 5;
+  for (let wx = b.x0; wx <= W; wx += 3) x.lineTo(wx, bankY(wx));
+  x.lineTo(W, H); x.closePath(); x.fill();
+  // grass blades and fallen petals
+  x.lineWidth = 1;
+  for (const [a, z, f] of [[0, hl.x1, hillY], [b.x0, W, bankY]]) for (let wx = a; wx < z; wx += 2.2) {
+    const yy = f(wx); if (yy > H - 4) continue;
+    x.strokeStyle = rgb(lerp3(T.hillLit, T.hill, srnd() * .6)); x.beginPath(); x.moveTo(wx, yy + 2); x.lineTo(wx + sr(-3, 3), yy - sr(3, 9)); x.stroke();
+    if (srnd() < .25) { x.fillStyle = rgb(pick(T.bloom), sr(.5, .9)); x.fillRect(wx, yy + sr(0, 24), sr(2, 4), 2); }
+  }
+  return c;
+}
+
+/* ---------- the tree: gnarled branches, bark light, thousands of shaded blossoms ---------- */
+function genTree(ht, so) {
+  seed = SEED + so;
+  const br = [], tips = [], clusters = [];
+  const grow = (x, y, ang, len, w, d) => {
+    const pts = [[x, y]]; let a = ang, cx = x, cy = y;
+    for (let k = 0; k < 5; k++) {
+      a += sr(-.2, .2) + (d >= 5 ? .07 : 0);                         // twigs droop a little
+      cx += Math.cos(a) * len / 5 * 1.18; cy += Math.sin(a) * len / 5; pts.push([cx, cy]);
+    }
+    br.push({pts, w0: w, w1: w * .72, d});
+    if (d >= 3) for (let k = 1; k < pts.length; k += (d >= 5 ? 1 : 2)) clusters.push([pts[k][0], pts[k][1], ht * sr(.018, .034) * (d >= 6 ? .8 : 1.1)]);
+    if (d >= 8 || len < ht * .02) { tips.push([cx, cy]); clusters.push([cx, cy, ht * sr(.03, .05)]); return; }
+    const n = d < 1 ? 2 : srnd() < .32 ? 3 : 2;
+    for (let i = 0; i < n; i++) {
+      let na = a + (i - (n - 1) / 2) * sr(.42, .78) + sr(-.15, .15);
+      if (d >= 2) na = mix(na, Math.cos(na) >= 0 ? -.3 : -Math.PI + .3, .16);   // the crown spreads like an umbrella
+      grow(cx, cy, na, len * sr(.7, .84), w * .7 * sr(.88, 1), d + 1);
+    }
+  };
+  grow(0, 0, -Math.PI / 2 + sr(-.05, .05), ht * .23, ht * .075, 0);
+  // blossoms: each cluster a shadowed under-layer, then small flowers lit from the upper left
+  const flowers = [];
+  let minX = 0, maxX = 0, minY = 0; for (const [x, y] of clusters) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); }
+  for (const [x, y, r] of clusters) {
+    const base = clamp(.62 - (x - minX) / (maxX - minX + 1) * .45 + (minY - y) / (minY - 1) * -.1 + (y - minY) / (-minY + 1) * -.25 + sr(-.28, .28), 0, 1);
+    const n = Math.round(r * r * .075) + 8;
+    for (let i = 0; i < n; i++) {
+      const a = sr(0, 6.283), dd = Math.sqrt(srnd()) * r;
+      const fx = x + Math.cos(a) * dd * 1.25, fy = y + Math.sin(a) * dd * .85 - r * .2;
+      const lk = clamp(base + (-(fx - x) * .6 - (fy - y) * 1) / r * .45 + sr(-.15, .15), 0, 1);
+      flowers.push([fx, fy, ht * sr(.003, .011), lk]);
+    }
+  }
+  return {br, tips, clusters, flowers, ht};
+}
+function paintTree() {
+  const [c, x] = mk(); world(x);
+  const {bx, by} = L.tree; x.translate(bx, by);
+  tree = genTree(L.tree.ht, 101);
+  drawTree(x, tree);
+  return c;
+}
+function drawTree(x, tree) {
+  x.lineCap = "round"; x.lineJoin = "round";
+  const W0 = T.wood;
+  // under-shadow of the blossom clouds
+  for (const [cx, cy, r] of tree.clusters) { x.fillStyle = rgb(T.bloom[3].map(v => v * .25), .6); x.beginPath(); x.ellipse(cx + r * .15, cy + r * .1, r * 1.2, r * .8, 0, 0, 6.283); x.fill(); }
+  // branches, thick to thin: dark body, lit edge, bark marks
+  for (const b of tree.br.slice().sort((p, q) => p.d - q.d)) {
+    const n = b.pts.length - 1;
+    for (let k = 0; k < n; k++) {
+      const w = mix(b.w0, b.w1, k / n), [ax, ay] = b.pts[k], [bx2, by2] = b.pts[k + 1];
+      x.strokeStyle = rgb(W0[0]); x.lineWidth = w; x.beginPath(); x.moveTo(ax, ay); x.lineTo(bx2, by2); x.stroke();
+      x.strokeStyle = rgb(W0[2], .8); x.lineWidth = w * .3; x.beginPath(); x.moveTo(ax - w * .28, ay); x.lineTo(bx2 - w * .28, by2); x.stroke();
+      if (b.d < 3) for (let m = 0; m < 3; m++) {
+        const k2 = srnd(), mx = mix(ax, bx2, k2), my = mix(ay, by2, k2);
+        x.strokeStyle = rgb(W0[1], .9); x.lineWidth = Math.max(1, w * .08); x.beginPath(); x.moveTo(mx - w * .3, my); x.lineTo(mx + w * .25, my - w * .1); x.stroke();
+      }
+    }
+  }
+  // roots flaring into the bank
+  for (let k = -2; k <= 2; k++) { x.strokeStyle = rgb(W0[0]); x.lineWidth = tree.ht * .025; x.beginPath(); x.moveTo(0, -tree.ht * .03); x.quadraticCurveTo(k * tree.ht * .04, 0, k * tree.ht * .08, tree.ht * .02); x.stroke(); }
+  // the flowers, darkest first so lit ones sit on top
+  tree.flowers.sort((a, b) => a[3] - b[3]);
+  for (const [fx, fy, r, lk] of tree.flowers) {
+    const ci = lk > .82 ? 0 : lk > .58 ? 1 : lk > .32 ? 2 : 3;
+    x.fillStyle = rgb(lerp3(T.bloom[Math.min(3, ci + 1)], T.bloom[ci], (lk * 4) % 1).map(v => v * (.3 + .62 * lk)));
+    x.beginPath(); x.arc(fx, fy, r, 0, 6.283); x.fill();
+  }
+}
+
+function overlay() {
+  // crisp things on top: letters blown off the page, birds, and variant 2's tumbling petals
+  g.textBaseline = "middle"; g.textAlign = "center";
+  for (const p of petals) {
+    if (!p.txt) continue;
+    const c = Math.cos(p.rot) * p.size * (p.txt ? 1 : p.z), s = Math.sin(p.rot) * p.size * (p.txt ? 1 : p.z);
+    g.setTransform(c * dpr, s * dpr, -s * dpr, c * dpr, p.x * dpr, p.y * dpr);
+    g.globalAlpha = Math.min(1, p.life) * (p.txt ? 1 : .55 + .35 * p.z);
+    g.fillStyle = p.col; g.font = `700 ${p.txt ? 15 : 13}px "JetBrains Mono",monospace`; g.fillText(p.ch, 0, 0);
+  }
+  g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalAlpha = 1;
+  if (birds) { g.fillStyle = "rgba(20,10,30,.9)"; g.font = `700 8px "JetBrains Mono",monospace`;
+    for (const b of birds.list) g.fillText(Math.sin(t * 9 + b.p) > 0 ? "v" : "^", birds.x + b.dx, birds.y + b.dy + Math.sin(t * 2 + b.p) * 3); }
+  g.textAlign = "start";
+  if (T.scan) { g.fillStyle = "rgba(255,255,255,.018)"; for (let y = (t * 30) % 3; y < H; y += 3) g.fillRect(0, y, W, 1);
+    const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .4, W / 2, H / 2, Math.max(W, H) * .75);
+    vg.addColorStop(0, "rgba(0,0,0,0)"); vg.addColorStop(1, "rgba(0,0,0,.55)"); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
+}
+
+
+/* ---------- loop ---------- */
+let running = false, last = 0, acc = 0, lastDraw = 0, slow = [];
+function draw(dt) {
+  if (dt) {
+    t += dt; gust *= Math.pow(.25, dt); mouse.vx *= .9;
+    par += ((mouse.on ? (mouse.x / W - .5) : Math.sin(t * .07) * .25) * 2 - par) * Math.min(1, dt * 2);
+    if (wipe) { wipe.x += wipe.v * dt; if (wipe.x > W + 220 || wipe.x < -220) wipe = null; }
+    stepPetals(dt);
+    if (!birds && Math.random() < dt / 14) { const dir = Math.random() < .5 ? 1 : -1;
+      birds = {x: dir > 0 ? -60 : W + 60, y: rnd(H * .12, L.hz * .55), v: dir * rnd(28, 46), list: Array.from({length: 3 + (Math.random() * 6 | 0)}, (_, i) => ({dx: -dir * i * 14 + rnd(-4, 4), dy: Math.abs(i - 2) * 7 + rnd(-3, 3), p: rnd(0, 6)}))}; }
+    if (birds) { birds.x += birds.v * dt; if (birds.x < -200 || birds.x > W + 200) birds = null; }
+    if (!shoot && Math.random() < dt / 9) { const a = rnd(.3, .6); shoot = {x: rnd(W * .2, W * .9), y: rnd(10, L.hz * .35), dx: -Math.cos(a), dy: Math.sin(a), k: 0}; }
+    if (shoot) { shoot.k += dt * 1.4; shoot.x += shoot.dx * 900 * dt; shoot.y += shoot.dy * 900 * dt; if (shoot.k >= 1) shoot = null; }
+  }
+  if (GL) { composeOverlay(); glDraw(); }
+  g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, fxc.width, fxc.height); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  overlay();
+}
+function frame(now) {
+  if (!running) return;
+  const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 30;
+  acc += dt; last = now;
+  if (acc >= 1 / 32) {   // ~30fps: plenty for text, gentle on phones
+    if (lastDraw) { slow.push(now - lastDraw); if (slow.length > 60) slow.shift(); }
+    lastDraw = now; draw(acc); acc = 0;
+    // can't keep up (under ~20fps for two seconds)? use bigger characters: less work per frame
+    if (slow.length >= 60 && quality < 2 && slow.reduce((a, b) => a + b, 0) / slow.length > 50) { quality++; slow = []; size(); }
+  }
+  requestAnimationFrame(frame);
+}
+const start = () => { if (running || reduce || document.hidden) return; running = true; last = 0; lastDraw = 0; slow = []; requestAnimationFrame(frame); };
+const stop = () => { running = false; };
+RM.addEventListener?.("change", e => { reduce = e.matches; reduce ? stop() : start(); });
+document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+addEventListener("resize", () => { clearTimeout(size.t); size.t = setTimeout(size, 150); });
+const boot = () => {
+  GL = initGL();
+  if (!GL) { cv.style.background = "linear-gradient(#05020a,#1b0b2a 55%,#5a1a3e 80%,#120612)"; }   // no WebGL: a plain dusk sky behind the page
+  size(); for (let i = 0; i < 90; i++) { t += 1 / 30; stepPetals(1 / 30); } draw(0); start();
+};
+document.fonts && document.fonts.ready ? document.fonts.ready.then(boot) : boot();
+
+/* ---------- the transition: a gust of wind ---------- */
+{
+  const body = document.body, cue = $("#hero .cue"), back = $("#back"), more = $("#more"), intro = $(".intro");
+  const heroParts = () => [...document.querySelectorAll(".who,#name,.type,.meta"), cue].filter(el => el && el.getBoundingClientRect().width);
+  const moreParts = () => [...more.children, back];
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const shatter = (el, dir) => {   // the element's own letters fly off as petals
+    const r = el.getBoundingClientRect(); if (!r.width) return;
+    const txt = (el.textContent || "").replace(/\s+/g, "") || "*";
+    const n = clamp(Math.round(r.width * r.height / 380), 14, 170);
+    for (let i = 0; i < n; i++) spawnPetal(rnd(r.left, r.right), rnd(r.top, r.bottom), {
+      txt: true, vx: dir * rnd(3, 9), vy: rnd(-2.5, .5), vr: rnd(-.25, .25), fade: rnd(.5, .9), life: 1.3,
+      ch: Math.random() < .6 ? txt[(Math.random() * txt.length) | 0] : pick("*'`,."),
+      col: Math.random() < .5 ? "#fff6fb" : pick(T.petal), size: rnd(.9, 1.4)});
+  };
+  let busy = false;
+  const travel = async toS2 => {
+    if (busy || body.classList.contains("s2") === toS2) return;
+    busy = true;
+    const dir = toS2 ? 1 : -1, out = toS2 ? heroParts() : moreParts(), inn = toS2 ? moreParts() : heroParts();
+    gust = 1; gustDir = dir;
+    wipe = {x: dir > 0 ? -120 : W + 120, v: dir * W * 1.6};
+    const order = dir > 0 ? out : out.slice().reverse();
+    order.forEach((el, k) => {
+      const delay = Math.max(0, (dir > 0 ? el.getBoundingClientRect().left + 120 : W + 120 - el.getBoundingClientRect().right) / (W * 1.6) * 1000);
+      setTimeout(() => {
+        shatter(el, dir);
+        el.animate([{opacity: 1, transform: "none", filter: "blur(0)"}, {opacity: 0, transform: `translateX(${dir * 60}px) skewX(${-dir * 8}deg)`, filter: "blur(6px)"}],
+          {duration: 320, easing: "cubic-bezier(.5,0,.9,.4)", fill: "forwards"});
+      }, reduce ? 0 : delay);
+    });
+    await wait(reduce ? 50 : 650);
+    intro.style.transition = "none";   // no delayed fade-in when coming back
+    body.classList.toggle("s2", toS2); more.inert = back.inert = !toS2; intro.inert = cue.inert = toS2;
+    more.scrollTop = 0; (toS2 ? back : cue).focus({preventScroll: true});
+    out.forEach(el => { el.getAnimations().forEach(a => a.cancel()); el.style.opacity = "0"; });
+    inn.forEach(el => el.style.opacity = "");
+    inn.forEach((el, k) => {
+      const r = el.getBoundingClientRect();
+      for (let i = 0; i < 18; i++) spawnPetal(r.left - dir * 40 + rnd(0, r.width * .3), rnd(r.top, r.bottom), {vx: dir * rnd(2, 5), vy: rnd(-1, 1), fade: rnd(.7, 1.2)});
+      el.animate([{opacity: 0, transform: `translateX(${-dir * 70}px) skewX(${dir * 6}deg)`, filter: "blur(8px)"}, {opacity: 1, transform: "none", filter: "blur(0)"}],
+        {duration: 700, delay: k * 110, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards"});
+    });
+    if (reduce) draw(0);
+    await wait(700 + inn.length * 110);
+    out.forEach(el => el.style.opacity = "");
+    busy = false;
+  };
+  cue.addEventListener("click", () => travel(true));
+  back.addEventListener("click", () => travel(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && body.classList.contains("s2")) travel(false); });
+}
+})();
 </script>
 </body>
 </html>
